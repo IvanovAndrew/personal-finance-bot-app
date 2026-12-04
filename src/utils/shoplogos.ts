@@ -86,6 +86,7 @@ import rtcleaningLogo from '../assets/shops/rtcleaning.svg';
 import russianRailwaysLogo from '../assets/shops/russianrailways.svg';
 import sasLogo from '../assets/shops/sas.svg';
 import sasfoodcourtLogo from '../assets/shops/sasfoodcourt.svg';
+import sevenelevenLogo from '../assets/shops/7eleven.svg';
 import semishagoffLogo from '../assets/shops/semishagoff.svg';
 import shtudiyaLogo from '../assets/shops/штудия.jpg';
 import sixtysecondsLogo from '../assets/shops/sixtyseconds.svg';
@@ -206,6 +207,10 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     rtcleaning: { type: 'image', src: rtcleaningLogo },
     sas: { type: 'image', src: sasLogo },
     sasfoodcourt: { type: 'image', src: sasfoodcourtLogo },
+    seveneleven: { type: 'image', src: sevenelevenLogo },
+    seven11: { type: 'image', src: sevenelevenLogo },
+    "7eleven": { type: 'image', src: sevenelevenLogo },
+    "711": { type: 'image', src: sevenelevenLogo },
     smokingchef: { type: 'image', src: smokingChefLogo, hasOwnBackground: true },
     sorriso: { type: 'image', src: sorrisoLogo },
     sushilab: { type: 'image', src: sushilabLogo },
