@@ -48,6 +48,7 @@ import gammaclinicsLogo from '../assets/shops/gammaclinics.svg';
 import gazpromLogo from '../assets/shops/gazprom.svg';
 import gedeonRichterLogo from '../assets/shops/gedeonrichter.jpg';
 import gladiolusLogo from '../assets/shops/gladiolus.jpg';
+import grabLogo from '../assets/shops/grab.svg';
 import grabandgoLogo from '../assets/shops/grabandgo.jpg';
 import grandcandyLogo from '../assets/shops/grandcandy.jpg';
 import grillamLogo from '../assets/shops/grillam.jpg';
@@ -88,6 +89,7 @@ import sasLogo from '../assets/shops/sas.svg';
 import sasfoodcourtLogo from '../assets/shops/sasfoodcourt.svg';
 import sevenelevenLogo from '../assets/shops/7eleven.svg';
 import semishagoffLogo from '../assets/shops/semishagoff.svg';
+import shamrockLogo from '../assets/shops/shamrokpub.jpg';
 import shtudiyaLogo from '../assets/shops/штудия.jpg';
 import sixtysecondsLogo from '../assets/shops/sixtyseconds.svg';
 import smokingChefLogo from '../assets/shops/smokingchef.jpg';
@@ -99,6 +101,7 @@ import tbankLogo from '../assets/shops/tbank.svg';
 import teamtimeLogo from '../assets/shops/teamtime.png';
 import telcellLogo from '../assets/shops/telcell.svg';
 import tele2Logo from '../assets/shops/tele2.svg';
+import thailionairLogo from '../assets/shops/thailionair.png';
 import thebeatlespubLogo from '../assets/shops/thebeatlespub.jpg';
 import ticketonLogo from '../assets/shops/ticketon.png';
 import tinsuranceLogo from '../assets/shops/tinsurance.svg';
@@ -178,6 +181,7 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     gammaclinics: { type: 'image', src: gammaclinicsLogo },
     gazprom: { type: 'image', src: gazpromLogo },
     gedeonrichter: { type: 'image', src: gedeonRichterLogo, hasOwnBackground: true },
+    grab: { type: 'image', src: grabLogo },
     grabgo: { type: 'image', src: grabandgoLogo },
     grabandgo: { type: 'image', src: grabandgoLogo },
     grandcandy: { type: 'image', src: grandcandyLogo, hasOwnBackground: true },
@@ -211,6 +215,7 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     seven11: { type: 'image', src: sevenelevenLogo },
     "7eleven": { type: 'image', src: sevenelevenLogo },
     "711": { type: 'image', src: sevenelevenLogo },
+    shamrock: { type: 'image', src: shamrockLogo, hasOwnBackground: true },
     smokingchef: { type: 'image', src: smokingChefLogo, hasOwnBackground: true },
     sorriso: { type: 'image', src: sorrisoLogo },
     sushilab: { type: 'image', src: sushilabLogo },
@@ -219,6 +224,8 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     teamtime: { type: 'image', src: teamtimeLogo, hasOwnBackground: true },
     telcell: { type: 'image', src: telcellLogo },
     tele2: { type: 'image', src: tele2Logo },
+    thailionair: { type: 'image', src: thailionairLogo, hasOwnBackground: true },
+    thailionairways: { type: 'image', src: thailionairLogo, hasOwnBackground: true },
     thebeatlespub: { type: 'image', src: thebeatlespubLogo, hasOwnBackground: true },
     ticketon: { type: 'image', src: ticketonLogo },
     tinsurance: { type: 'image', src: tinsuranceLogo },
@@ -238,7 +245,7 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     yandextaxi: { type: 'image', src: yandexTaxiLogo, hasOwnBackground: true },
     yerevancity: { type: 'image', src: yerevanCityLogo },
     yerevanswim: { type: 'image', src: yerevanSwimLogo },
-    yota: { type: 'image', src: yotaLogo },
+    yota: { type: 'image', src: yotaLogo, hasOwnBackground: true },
     yunyan: { type: 'image', src: yunyanLogo, hasOwnBackground: true },
     
     zara: { type: 'image', src: zaraLogo },
