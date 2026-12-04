@@ -1,6 +1,7 @@
 ﻿import type { Category, Currency } from '../types/finance';
 import { enrichCategory } from "../utils/categoryIcons.ts";
 import { toDateOnlyString } from "../utils/dateformatter.ts";
+import {uint8ArrayToBase64} from "../utils/converter.ts";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -13,15 +14,6 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
     return 'query_id=STUB&user=%7B%22id%22%3A12345678%2C%22first_name%22%3A%22Test%22%7D&hash=stub_hash';
 };
 */
-
-function uint8ArrayToBase64(bytes: Uint8Array): string {
-    let binary = "";
-    const chunkSize = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-    }
-    return btoa(binary);
-}
 
 async function apiFetch<T>(endpoint: string, options: RequestInit = {}, signal?: AbortSignal): Promise<T> {
     //const initData = getTelegramInitData();

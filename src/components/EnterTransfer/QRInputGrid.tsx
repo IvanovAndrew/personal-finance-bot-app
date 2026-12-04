@@ -1,14 +1,10 @@
 ﻿import React, { useRef, useState } from "react";
 import { commonStyles } from "../../App.styles";
+import {fileToUint8Array} from "../../utils/converter.ts";
 
 interface QrInputGridProps {
     imageBytes: Uint8Array | null;
     setImageBytes: (bytes: Uint8Array | null) => void;
-}
-
-async function fileToUint8Array(file: File): Promise<Uint8Array> {
-    const buffer = await file.arrayBuffer();
-    return new Uint8Array(buffer);
 }
 
 function extractImageFileFromClipboard(event: React.ClipboardEvent<HTMLDivElement>): File | null {
