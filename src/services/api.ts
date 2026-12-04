@@ -14,6 +14,15 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 };
 */
 
+function uint8ArrayToBase64(bytes: Uint8Array): string {
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+}
+
 async function apiFetch<T>(endpoint: string, options: RequestInit = {}, signal?: AbortSignal): Promise<T> {
     //const initData = getTelegramInitData();
 
@@ -199,6 +208,9 @@ export interface ExportCreatedResponse {
     fileName: string;
 }
 
+export interface SaveFnsCheckFromQrPayload {
+    imageBytes: Uint8Array;
+}
 
 type HealthResponse = Record<string, boolean>;
 
@@ -260,6 +272,15 @@ export const financeApi = {
         }, signal);
     },
 
+    async saveFnsCheckFromQr(payload: SaveFnsCheckFromQrPayload, signal?: AbortSignal): Promise<SaveCheckDto> {
+        const base64Image = uint8ArrayToBase64(payload.imageBytes);
+
+        return apiFetch<SaveCheckDto>('/transactions/fns/qr/save', {
+            method: 'POST',
+            body: JSON.stringify(base64Image),
+        }, signal);
+    },
+
     async saveFnsCheckByRequisites(payload: SaveFnsCheckByRequisitesPayload, signal?: AbortSignal): Promise<SaveCheckDto> {
         return apiFetch<SaveCheckDto>('/transactions/fns/requisites/save', {
             method: 'POST',
@@ -292,6 +313,8 @@ export const financeApi = {
             }),
         }, signal);
     },
+    
+    
 
     getExportUrl(id: string): string {
         return `${API_BASE_URL}/export/${id}`;

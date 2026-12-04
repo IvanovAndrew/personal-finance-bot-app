@@ -21,9 +21,10 @@ import {
     validateYerevanCity,
 } from "./receiptForms.ts";
 import { ONE_SECOND } from "../../../constants/time.ts";
+import {QrInputGrid} from "../QRInputGrid.tsx";
 
 type MainTabMode = 'yerevan_city' | 'fns_ru' | 'manual';
-type RuInputSubMode = 'params' | 'qr_url' | 'json';
+type RuInputSubMode = 'params' | 'qr_url' | 'qr' | 'json';
 
 interface ManualItem {
     id: string;
@@ -39,7 +40,7 @@ interface ReceiptTabProps {
 
 export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }) => {
     const [mainTab, setMainTab] = useState<MainTabMode>('yerevan_city');
-    const [ruSubMode, setRuSubMode] = useState<RuInputSubMode>('qr_url');
+    const [ruSubMode, setRuSubMode] = useState<RuInputSubMode>('qr');
 
     // Yerevan city form
     const [ycDate, setYcDate] = useState<Date>(new Date());
@@ -56,6 +57,7 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
     // URL & JSON
     const [urlInput, setUrlInput] = useState<string>('');
     const [jsonInput, setJsonInput] = useState<string>('');
+    const [imageBytes, setImageBytes] = useState<Uint8Array | null>(null);
 
     // Manual
     const [manualStore, setManualStore] = useState<string>('');
@@ -152,6 +154,21 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
                         setRuTime('');
                     }
                 );
+            } else if (ruSubMode === 'qr') {
+                const validationError =
+                    !imageBytes || imageBytes.byteLength === 0
+                        ? 'Please paste or select a QR code image first.'
+                        : null;
+
+                await submit(
+                    validationError,
+                    () => financeApi.saveFnsCheckFromQr({ imageBytes: imageBytes! }),
+                    (shopExpenses) => {
+                        setCurrency(currencies.find(c => c.name === 'RUR') || currencies[0]);
+                        setSavedCheck(shopExpenses);
+                        setImageBytes(null);
+                    }
+                );
             }
             // 'json': no submit button reaches this mode (see the note on JsonGrid) -- nothing to wire up.
         } else if (mainTab === 'manual') {
@@ -185,6 +202,8 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
                     <QrCode size={15} />
                     <span>FNS Receipt</span>
                 </button>
+
+                
 
                 {/*
                 <button
@@ -228,11 +247,24 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
                             <Link size={13} />
                             <span>QR Link</span>
                         </button>
+
+                        <button
+                            onClick={() => setRuSubMode('qr')}
+                            style={{
+                                ...receiptStyles.subChip,
+                                ...(ruSubMode === 'qr' ? receiptStyles.subChipActive : {})
+                            }}
+                        >
+                            <QrCode size={13} />
+                            <span>QR Image</span>
+                        </button>
                     </div>
 
                 {ruSubMode === 'params' && <ReceiptParamsGrid date={ruDate} setDate={setRuDate} time={ruTime} setTime={setRuTime} sum={ruSum} setSum={setRuSum} fiscalNumber={ruFn} setFiscalNumber={setRuFn} fiscalDocument={ruFd} setFiscalDocument={setRuFd} fiscalDocumentSign={ruFp} setFiscalDocumentSign={setRuFp} />}
 
                 {ruSubMode === 'qr_url' && <QRLinkGrid urlInput={urlInput} setUrlInput={setUrlInput} />}
+
+                {ruSubMode === 'qr' && <QrInputGrid imageBytes={imageBytes} setImageBytes={setImageBytes} />}
 
                 {/* Unreachable: no button ever sets ruSubMode to 'json'. Kept until the JSON mode is wired up or removed. */}
                 {ruSubMode === 'json' && <JsonGrid json={jsonInput} setJson={setJsonInput} />}
