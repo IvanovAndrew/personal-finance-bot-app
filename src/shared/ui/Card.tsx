@@ -1,23 +1,26 @@
-import { Children, type CSSProperties, type FC, Fragment, type ReactNode } from "react";
+import { Children, type CSSProperties, type FC, Fragment, type HTMLAttributes, type ReactNode } from "react";
 
 import { theme } from "../../App.styles.ts";
 
-interface CardProps {
+interface CardProps extends HTMLAttributes<HTMLDivElement> {
     children: ReactNode;
     padding?: number | string;
     style?: CSSProperties;
 }
 
 /** Flat surface: a fill one step lighter than the page, no border. */
-export const Card: FC<CardProps> = ({ children, padding = 16, style }) => (
+export const Card: FC<CardProps> = ({ children, padding = 16, style, onClick, ...rest }) => (
     <div
+        onClick={onClick}
         style={{
             background: theme.colors.surface,
             borderRadius: theme.colors.radiusCard,
             padding,
             boxSizing: "border-box",
+            cursor: onClick ? "pointer" : undefined,
             ...style,
         }}
+        {...rest}
     >
         {children}
     </div>

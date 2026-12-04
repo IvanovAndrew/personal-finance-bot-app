@@ -15,6 +15,7 @@ interface AmountProps {
     /** Prefix "+" / "−" and format the absolute value. */
     signed?: boolean;
     format?: FractionDigits;
+    hideSymbol?: boolean;
 }
 
 export const Amount: FC<AmountProps> = ({
@@ -25,6 +26,7 @@ export const Amount: FC<AmountProps> = ({
                                             color = theme.colors.textPrimary,
                                             signed = false,
                                             format = 'actual',
+                                            hideSymbol = false,
                                         }) => {
     const prefix = signed ? (value > 0 ? "+" : value < 0 ? "−" : "") : "";
     const shown = signed ? Math.abs(value) : value;
@@ -41,10 +43,12 @@ export const Amount: FC<AmountProps> = ({
         >
             {prefix}
             {formatCurrencyValue(shown, format)}
-            <span style={{ color: theme.colors.textSecondary, fontWeight: 600 }}>
-                {NBSP}
-                {currency.symbol}
-            </span>
+            {!hideSymbol && (
+                <span style={{ color: theme.colors.textSecondary, fontWeight: 600 }}>
+                    {NBSP}
+                    {currency.symbol}
+                </span>
+            )}
         </span>
     );
 };

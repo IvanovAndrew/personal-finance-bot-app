@@ -102,6 +102,7 @@ export interface SummaryResponse {
     payday: string;
     daysUntilPayday: number;
     dailyBudgetLimit: number;
+    todayOutcome: number;
     currency: string;
 }
 

@@ -25,4 +25,9 @@ export const terms = {
     safeToSpend: "Safe to spend",
     previousMonth: "Previous month",
     nextMonth: "Next month",
+    spentToday: "Spent today",
+    remainingToday: "Remaining today",
+    overLimit: "Over limit",
+    dashedLineIsLimit: "Dashed line is the daily limit",
+    dailySpending: "Daily spending",
 };
