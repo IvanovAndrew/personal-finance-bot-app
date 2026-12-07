@@ -18,6 +18,7 @@ import aeroflotLogo from '../assets/shops/aeroflot.svg';
 import alphapharmLogo from '../assets/shops/alphapharm.jpg';
 import alphastomLogo from '../assets/shops/alphastom.jpg';
 import alphavetLogo from '../assets/shops/alphavet.jpg';
+import alterLogo from '../assets/shops/alter.png';
 import ambarLogo from '../assets/shops/ambar.jpg';
 import ardshinkbankLogo from '../assets/shops/ardshinbank.svg';
 import asteriaLogo from '../assets/shops/asteria.svg';
@@ -104,6 +105,7 @@ import tele2Logo from '../assets/shops/tele2.svg';
 import thailionairLogo from '../assets/shops/thailionair.png';
 import thebeatlespubLogo from '../assets/shops/thebeatlespub.jpg';
 import ticketonLogo from '../assets/shops/ticketon.png';
+import timepadLogo from '../assets/shops/timepad.svg';
 import tinsuranceLogo from '../assets/shops/tinsurance.svg';
 import tomsarkghLogo from '../assets/shops/tomsarkgh.jpg';
 import tsiranLogo from '../assets/shops/tsiran.jpg';
@@ -154,6 +156,7 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     alphapharm: { type: 'image', src: alphapharmLogo, hasOwnBackground: true },
     alphastom: { type: 'image', src: alphastomLogo },
     alphavet: { type: 'image', src: alphavetLogo },
+    alter: { type: 'image', src: alterLogo },
     ambar: { type: 'image', src: ambarLogo },
     ardshinbank: { type: 'image', src: ardshinkbankLogo },
     asteria: { type: 'image', src: asteriaLogo },
@@ -228,6 +231,7 @@ const RAW_SHOPS_REGISTRY: Record<string, ShopMeta> = {
     thailionairways: { type: 'image', src: thailionairLogo, hasOwnBackground: true },
     thebeatlespub: { type: 'image', src: thebeatlespubLogo, hasOwnBackground: true },
     ticketon: { type: 'image', src: ticketonLogo },
+    timepad: { type: 'image', src: timepadLogo },
     tinsurance: { type: 'image', src: tinsuranceLogo },
     tomsarkghLogo: { type: 'image', src: tomsarkghLogo },
     tsiran: { type: 'image', src: tsiranLogo, hasOwnBackground: true },
