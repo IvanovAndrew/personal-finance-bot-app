@@ -267,6 +267,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ outcomeCategories, i
                                 currency={selectedCurrency}
                                 categories={outcomeCategories}
                                 anchorDate={dailyAnchorDate}
+                                dailyLimit={summary?.dailyBudgetLimit}
                             />
                         </div>
                     )}

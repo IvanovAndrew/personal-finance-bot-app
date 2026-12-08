@@ -21,3 +21,14 @@ export const chipStyle = (active = false): CSSProperties => ({
     cursor: "pointer",
     transition: "background-color 0.2s ease, color 0.2s ease",
 });
+
+/** Outlined pill for the analytics header (date and currency pickers). */
+export const headerChipStyle = (): CSSProperties => ({
+    ...chipStyle(false),
+    minHeight: 44,
+    padding: "10px 16px",
+    gap: 8,
+    background: theme.colors.surface,
+    border: `1px solid ${theme.colors.hairline}`,
+    fontSize: 15,
+});

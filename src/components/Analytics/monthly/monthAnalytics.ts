@@ -1,5 +1,5 @@
 import type { MonthlyAnalyticsItem } from "../../../services/api.ts";
-import { type Amounts, type MonthMode, monthValues, periodTotals, sortMonths } from "../../../utils/analyticUtils.ts";
+import { type Amounts, countedOutcomeCategories, type MonthMode, monthValues, periodTotals, sortMonths } from "../../../utils/analyticUtils.ts";
 
 // Selectors of the monthly screen. No React, no formatting for display.
 
@@ -47,3 +47,74 @@ export const buildMonthView = (months: MonthlyAnalyticsItem[], mode: MonthMode, 
         activeValues: activeMonth ? monthValues(activeMonth, mode) : { income: 0, outcome: 0 },
     };
 };
+
+/** Percent change from `previous` to `current`, rounded. null when there is nothing to compare with (no previous month, or it was 0). */
+export const percentChange = (current: number, previous: number | null | undefined): number | null => {
+    if (previous === null || previous === undefined || previous === 0) return null;
+    return Math.round(((current - previous) / Math.abs(previous)) * 100);
+};
+
+export interface MonthComparison {
+    /** The month before the active one ("YYYY-MM"), null when the active month is the first. */
+    previousMonth: string | null;
+    net: number | null;
+    income: number | null;
+    outcome: number | null;
+}
+
+/** Active month vs the one right before it, in the same mode as the chart (`points` are ascending). */
+export const compareWithPreviousMonth = (points: MonthPoint[], activeIndex: number): MonthComparison => {
+    const current = points[activeIndex];
+    const previous = activeIndex > 0 ? points[activeIndex - 1] : undefined;
+    if (!current || !previous) return { previousMonth: null, net: null, income: null, outcome: null };
+
+    return {
+        previousMonth: previous.monthStr,
+        net: percentChange(current.income - current.outcome, previous.income - previous.outcome),
+        income: percentChange(current.income, previous.income),
+        outcome: percentChange(current.outcome, previous.outcome),
+    };
+};
+
+export interface BreakdownItem {
+    category: string;
+    total: number;
+    /** 0..1 of the month's counted expenses. */
+    share: number;
+}
+
+export interface MonthBreakdown {
+    total: number;
+    /** The biggest categories, largest first. */
+    top: BreakdownItem[];
+    /** Everything below the top, merged; null when there is nothing left. */
+    other: { total: number; share: number } | null;
+}
+
+/** Expense categories of a month in the given mode: the `topN` biggest plus "other". Same filter as the full breakdown sheet. */
+export const buildBreakdown = (month: MonthlyAnalyticsItem, mode: MonthMode, topN = 4): MonthBreakdown => {
+    const counted = countedOutcomeCategories(month.outcomeCategories ?? [], mode)
+        .filter((c) => c.total > 0)
+        .sort((a, b) => b.total - a.total);
+    const total = counted.reduce((acc, c) => acc + c.total, 0);
+    if (total === 0) return { total: 0, top: [], other: null };
+
+    const rest = counted.slice(topN).reduce((acc, c) => acc + c.total, 0);
+    return {
+        total,
+        top: counted.slice(0, topN).map((c) => ({ category: c.category, total: c.total, share: c.total / total })),
+        other: rest > 0 ? { total: rest, share: rest / total } : null,
+    };
+};
+
+/** Average expenses per day: the current month counts only the days that have passed, any other month all its days. */
+export const averagePerDay = (outcome: number, monthKey: string, now: Date = new Date()): number => {
+    const [year, month] = monthKey.split("-").map(Number);
+    const isCurrent = year === now.getFullYear() && month === now.getMonth() + 1;
+    const days = isCurrent ? now.getDate() : new Date(year, month, 0).getDate();
+    return outcome / Math.max(days, 1);
+};
+
+/** Share of income that was not spent, in whole percent. null without income. */
+export const savingsRate = (income: number, outcome: number): number | null =>
+    income > 0 ? Math.round(((income - outcome) / income) * 100) : null;

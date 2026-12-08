@@ -4,9 +4,11 @@ import { type FC, useMemo, useState } from "react";
 import { theme } from "../../../App.styles.ts";
 import { type ShopExpensesDto } from "../../../services/api.ts";
 import type { Category, Currency } from "../../../types/finance.ts";
+import { formatDayWithWeekday } from "../../../utils/dateformatter.ts";
 import { Amount } from "../../Amount.tsx";
 import { ListGroup } from "../../../shared/ui/Card.tsx";
 import { ListRow } from "../../ListRow.tsx";
+import { formatTimeLabel } from "./dailyTimeline.ts";
 import { NoAvailableData } from "../../../shared/ui/NoAvailableData.tsx";
 import { ShopAvatar } from "../../ShopAvatar.tsx";
 import { TransactionRow } from "../../TransactionRow.tsx";
@@ -17,32 +19,6 @@ interface DaySectionProps {
     categories?: Category[];
     items: ShopExpensesDto[];
 }
-
-/** Formats date as "December 6, Sunday" to match the Daily timeline design. */
-const formatDayWithWeekday = (date: Date): string => {
-    const monthDay = date.toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-    });
-    const weekday = date.toLocaleDateString("en-US", {
-        weekday: "long",
-    });
-    return `${monthDay}, ${weekday}`;
-};
-
-/** Extracts optional HH:MM time from shop DTO if present. */
-const getShopTimeLabel = (shopExpenses: ShopExpensesDto): string | null => {
-    const raw = (shopExpenses as ShopExpensesDto & { time?: string; createdAt?: string }).time
-        ?? (shopExpenses as ShopExpensesDto & { time?: string; createdAt?: string }).createdAt;
-    if (!raw) return null;
-
-    // Already formatted as HH:MM
-    if (/^\d{1,2}:\d{2}$/.test(raw)) return raw;
-
-    const parsed = new Date(raw);
-    if (Number.isNaN(parsed.getTime())) return null;
-    return parsed.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-};
 
 /** One day of the timeline: day header with weekday & total, followed by grouped shop rows. */
 export const DaySection: FC<DaySectionProps> = ({ date, currency, categories = [], items }) => {
@@ -86,7 +62,7 @@ export const DaySection: FC<DaySectionProps> = ({ date, currency, categories = [
                         const Chevron = isExpanded ? ChevronDown : ChevronRight;
                         const itemsCount = shopExpenses.expenses.length;
                         const countLabel = `${itemsCount} ${itemsCount === 1 ? "item" : "items"}`;
-                        const timeLabel = getShopTimeLabel(shopExpenses);
+                        const timeLabel = formatTimeLabel(shopExpenses.date);
                         const subtitle = timeLabel ? `${countLabel} • ${timeLabel}` : countLabel;
 
                         return (

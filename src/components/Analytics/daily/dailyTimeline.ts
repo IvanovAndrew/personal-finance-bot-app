@@ -1,4 +1,4 @@
-﻿import type { DailyExpensesResponse, ShopExpensesDto } from "../../../services/api.ts";
+﻿import type { DailyExpensesResponse, SaveTransactionPayload, ShopExpensesDto } from "../../../services/api.ts";
 import { addDays, parseDateKey, startOfDay, toDateKey } from "../../../utils/dates.ts";
 
 // Pure logic of the Daily timeline: no React, no network. Everything here is unit-tested.
@@ -51,4 +51,64 @@ export const appendGroups = (current: DailyGroup[], incoming: DailyGroup[]): Dai
     const known = new Set(current.map((g) => toDateKey(g.date)));
     const fresh = incoming.filter((g) => !known.has(toDateKey(g.date)));
     return fresh.length === 0 ? current : [...current, ...fresh].sort(newestFirst);
+};
+
+/**
+ * "HH:mm" from an ISO date-time ("2026-12-06T14:32:00"), read from the string itself:
+ * going through Date would shift the time by the time zone. null for a date without time or a midnight placeholder.
+ */
+export const formatTimeLabel = (iso: string | null | undefined): string | null => {
+    const match = /T(\d{2}):(\d{2})/.exec(iso ?? "");
+    if (!match) return null;
+    return match[1] === "00" && match[2] === "00" ? null : `${match[1]}:${match[2]}`;
+};
+
+export interface DaySummary {
+    total: number;
+    /** Single expenses (not shops) of the day. */
+    operations: number;
+}
+
+/** Totals of one calendar day. A day that is not in `groups` is an empty day, never another day. */
+export const summarizeDay = (groups: DailyGroup[], day: Date): DaySummary => {
+    const key = toDateKey(day);
+    const group = groups.find((g) => toDateKey(g.date) === key);
+    if (!group) return { total: 0, operations: 0 };
+
+    return {
+        total: group.items.reduce((acc, shop) => acc + shop.total, 0),
+        operations: group.items.reduce((acc, shop) => acc + shop.expenses.length, 0),
+    };
+};
+
+/**
+ * Days that have a shop matching the query (shop, description, amount, or whatever `extraText` returns for an
+ * expense, e.g. the category names). A shop is kept whole: its total must stay equal to the sum of what is shown.
+ */
+export const filterGroups = (
+    groups: DailyGroup[],
+    query: string,
+    extraText: (expense: SaveTransactionPayload) => (string | null | undefined)[] = () => []
+): DailyGroup[] => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return groups;
+
+    const matches = (value: string | null | undefined): boolean => !!value && value.toLowerCase().includes(needle);
+
+    return groups
+        .map((group) => ({
+            ...group,
+            items: group.items.filter(
+                (shop) =>
+                    matches(shop.shop) ||
+                    shop.expenses.some(
+                        (e) =>
+                            matches(e.shop) ||
+                            matches(e.description) ||
+                            matches(String(e.amount)) ||
+                            extraText(e).some(matches)
+                    )
+            ),
+        }))
+        .filter((group) => group.items.length > 0);
 };

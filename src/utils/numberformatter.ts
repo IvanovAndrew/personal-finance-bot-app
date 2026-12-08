@@ -9,3 +9,14 @@ export const formatCurrencyValue = (value: number, format: FractionDigits, local
         maximumFractionDigits
     });
 };
+
+/** Short form for tight spots (axis labels, the centre of a donut): 950, 12k, 4M, 12.5M. */
+export const formatCompact = (value: number): string => {
+    const abs = Math.abs(value);
+    const trim = (n: number): string => n.toFixed(1).replace(/\.0$/, "");
+
+    if (abs >= 1_000_000_000) return `${trim(value / 1_000_000_000)}B`;
+    if (abs >= 1_000_000) return `${trim(value / 1_000_000)}M`;
+    if (abs >= 1_000) return `${trim(value / 1_000)}k`;
+    return String(Math.round(value));
+};

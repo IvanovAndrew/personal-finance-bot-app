@@ -1,4 +1,4 @@
-import { type FC } from "react";
+import { type FC, useEffect, useRef } from "react";
 import {
     BarChart,
     Bar,
@@ -10,6 +10,8 @@ import {
     Rectangle,
 } from "recharts";
 import { theme } from "../App.styles.ts";
+import { niceScale } from "../utils/chartScale.ts";
+import { formatCompact } from "../utils/numberformatter.ts";
 
 export interface ChartDataItem {
     id: string;
@@ -38,24 +40,24 @@ export const ChartComponent: FC<ChartComponentProps> = ({
                                                             formatAmount = (val) => val.toString(),
                                                             background = theme.colors.surface,
                                                         }) => {
-    const maxVal = Math.max(
-        ...data.map((item) => Math.max(item.value1, item.value2 ?? 0)),
-        1
-    );
+    const dataMax = Math.max(...data.map((item) => Math.max(item.value1, item.value2 ?? 0)), 0);
+    // Round axis (0, 1M, 2M ...) instead of 5 arbitrary fractions of the maximum
+    const scale = niceScale(dataMax);
+    const maxVal = scale.max;
+
+    // The newest month is on the right: open the chart scrolled there, not at the oldest
+    const scrollerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const el = scrollerRef.current;
+        if (el) el.scrollLeft = el.scrollWidth;
+    }, [data.length]);
 
     const chartHeight = 220;
     const xAxisHeight = 42;
     const yAxisWidth = 45;
 
-    // Generate Y-Axis ticks manually
-    const ticksCount = 5;
-    const yTicks = Array.from({ length: ticksCount }, (_, i) => {
-        const val = (maxVal / (ticksCount - 1)) * (ticksCount - 1 - i);
-        return {
-            val,
-            label: val >= 1000 ? `${(val / 1000).toFixed(0)}k` : `${Math.round(val)}`,
-        };
-    });
+    // Labels go top to bottom; the same ticks drive the grid lines
+    const yTicks = [...scale.ticks].reverse().map((val) => ({ val, label: formatCompact(val) }));
 
     return (
         <div style={{ position: 'relative', width: '100%', marginTop: '8px' }}>
@@ -105,6 +107,7 @@ export const ChartComponent: FC<ChartComponentProps> = ({
 
             {/* 2. Scrollable Chart Container */}
             <div
+                ref={scrollerRef}
                 style={{
                     overflowX: 'auto',
                     width: '100%',
@@ -121,7 +124,7 @@ export const ChartComponent: FC<ChartComponentProps> = ({
                         >
                             <CartesianGrid strokeDasharray="3 3" stroke={theme.colors.border} strokeOpacity={0.6} vertical={false} />
 
-                            <YAxis domain={[0, maxVal]} hide />
+                            <YAxis domain={[0, maxVal]} ticks={scale.ticks} hide />
 
                             <XAxis
                                 dataKey="id"
@@ -207,7 +210,7 @@ export const ChartComponent: FC<ChartComponentProps> = ({
                             <Bar
                                 dataKey="value1"
                                 radius={[5, 5, 0, 0]}
-                                barSize={10}
+                                barSize={12}
                                 cursor="pointer"
                                 fill={showDualBar ? theme.colors.success : theme.colors.primary}
                                 onClick={(_entry: unknown, index: number) => onSelect(index)}
@@ -222,7 +225,7 @@ export const ChartComponent: FC<ChartComponentProps> = ({
                                 <Bar
                                     dataKey="value2"
                                     radius={[5, 5, 0, 0]}
-                                    barSize={10}
+                                    barSize={12}
                                     cursor="pointer"
                                     fill={theme.colors.danger}
                                     onClick={(_entry: unknown, index: number) => onSelect(index)}

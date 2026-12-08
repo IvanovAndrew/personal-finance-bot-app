@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { parseDateKey, toDateKey } from "../../../utils/dates.ts";
-import { appendGroups, chunkCacheKey, chunkEndingAt, cursorAfter, type DailyGroup, mapDailyResponse } from "./dailyTimeline.ts";
+import type { SaveTransactionPayload, ShopExpensesDto } from "../../../services/api.ts";
+import { appendGroups, chunkCacheKey, chunkEndingAt, cursorAfter, type DailyGroup, filterGroups, formatTimeLabel, mapDailyResponse, summarizeDay } from "./dailyTimeline.ts";
 
 const d = parseDateKey;
 const key = toDateKey;
@@ -87,5 +88,51 @@ describe("chunkCacheKey", () => {
         const r = { start: d("2026-09-14"), end: d("2026-09-20") };
         expect(chunkCacheKey("AMD", r)).toBe("AMD|2026-09-14|2026-09-20");
         expect(chunkCacheKey("RUR", r)).not.toBe(chunkCacheKey("AMD", r));
+    });
+});
+
+describe("formatTimeLabel", () => {
+    it("takes the time from the string without time zone shifts", () => {
+        expect(formatTimeLabel("2026-12-06T14:32:00")).toBe("14:32");
+        expect(formatTimeLabel("2026-12-06T14:32:00+04:00")).toBe("14:32");
+    });
+    it("is null for a plain date, a midnight placeholder, or nothing", () => {
+        expect(formatTimeLabel("2026-12-06")).toBeNull();
+        expect(formatTimeLabel("2026-12-06T00:00:00")).toBeNull();
+        expect(formatTimeLabel(undefined)).toBeNull();
+    });
+});
+
+describe("summarizeDay and filterGroups", () => {
+    const exp = (shop: string, amount: number, description: string | null = null) =>
+        ({ isOutcome: true, date: "2026-12-07T10:00:00", category: "food", shop, description, amount, currency: "AMD" }) as SaveTransactionPayload;
+    const shop = (name: string, ...expenses: SaveTransactionPayload[]): ShopExpensesDto =>
+        ({ shop: name, date: "2026-12-07T10:00:00", total: expenses.reduce((a, e) => a + e.amount, 0), currency: "AMD", expenses });
+    const groups: DailyGroup[] = [
+        { date: new Date(2026, 11, 7), items: [shop("Nemo", exp("Nemo", 1000), exp("Nemo", 500, "coffee")), shop("OST Bistro", exp("OST Bistro", 2000))] },
+        { date: new Date(2026, 11, 5), items: [shop("Zoya", exp("Zoya", 2140))] },
+    ];
+
+    it("sums the day and counts single expenses", () => {
+        expect(summarizeDay(groups, new Date(2026, 11, 7))).toEqual({ total: 3500, operations: 3 });
+    });
+    it("a day without data is empty, not the nearest day", () => {
+        expect(summarizeDay(groups, new Date(2026, 11, 6))).toEqual({ total: 0, operations: 0 });
+        expect(summarizeDay([], new Date(2026, 11, 6))).toEqual({ total: 0, operations: 0 });
+    });
+    it("an empty query returns the same groups", () => {
+        expect(filterGroups(groups, "  ")).toBe(groups);
+    });
+    it("matches shop, description and amount, case-insensitively, dropping empty days", () => {
+        expect(filterGroups(groups, "ZOYA").map((g) => g.items.length)).toEqual([1]);
+        expect(filterGroups(groups, "coffee")[0].items.map((s) => s.shop)).toEqual(["Nemo"]);
+        expect(filterGroups(groups, "2140")[0].date).toEqual(new Date(2026, 11, 5));
+    });
+    it("keeps a matching shop whole so its total still adds up", () => {
+        expect(filterGroups(groups, "coffee")[0].items[0].expenses).toHaveLength(2);
+    });
+    it("searches what the caller adds, e.g. category names", () => {
+        expect(filterGroups(groups, "Groceries", () => ["Groceries"])).toHaveLength(2);
+        expect(filterGroups(groups, "Groceries")).toHaveLength(0);
     });
 });

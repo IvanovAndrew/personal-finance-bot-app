@@ -1,3 +1,4 @@
+import type React from "react";
 import { Children, type CSSProperties, type FC, Fragment, type HTMLAttributes, type ReactNode } from "react";
 
 import { theme } from "../../App.styles.ts";
@@ -8,12 +9,26 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
     style?: CSSProperties;
 }
 
-/** Flat surface: a fill one step lighter than the page, no border. */
+/** Surface: a fill one step lighter than the page with a faint hairline outline. */
 export const Card: FC<CardProps> = ({ children, padding = 16, style, onClick, ...rest }) => (
     <div
         onClick={onClick}
+        // A clickable card is a button for keyboards and screen readers too
+        role={onClick ? "button" : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        onKeyDown={
+            onClick
+                ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onClick(e as unknown as React.MouseEvent<HTMLDivElement>);
+                      }
+                  }
+                : undefined
+        }
         style={{
             background: theme.colors.surface,
+            border: `1px solid ${theme.colors.hairline}`,
             borderRadius: theme.colors.radiusCard,
             padding,
             boxSizing: "border-box",

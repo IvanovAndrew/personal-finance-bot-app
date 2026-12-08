@@ -1,7 +1,7 @@
 import "react-datepicker/dist/react-datepicker.css";
 
-import { Calendar } from "lucide-react";
-import React from "react";
+import { Calendar, ChevronDown } from "lucide-react";
+import React, { type CSSProperties } from "react";
 import DatePicker from "react-datepicker";
 
 import { datePickerStyles, theme } from "../../App.styles";
@@ -13,6 +13,9 @@ interface CustomDatePickerProps {
     onChange: (date: Date) => void;
     showMonthPicker?: boolean;
     maxDate?: Date;
+    /** Replaces the default pill (the analytics header uses an outlined one with a chevron). */
+    chipStyleOverride?: CSSProperties;
+    showChevron?: boolean;
 }
 
 export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
@@ -20,6 +23,8 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                                                       onChange,
                                                                       showMonthPicker = false,
                                                                       maxDate = new Date(),
+                                                                      chipStyleOverride,
+                                                                      showChevron = false,
                                                                   }) => {
     return (
         <div style={{ position: "relative", width: "100%", zIndex: 1000 }}>
@@ -34,7 +39,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 showMonthYearPicker={showMonthPicker}
                 popperPlacement="bottom-start"
                 customInput={
-                    <button type="button" style={chipStyle()}>
+                    <button type="button" style={chipStyleOverride ?? chipStyle()}>
                         <Calendar size={15} color={theme.colors.primary} />
                         <span>
                             {selectedDate.toLocaleDateString(
@@ -44,6 +49,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                     : { month: "long", day: "numeric", year: "numeric" }
                             )}
                         </span>
+                        {showChevron && <ChevronDown size={14} color={theme.colors.textSecondary} />}
                     </button>
                 }
             />

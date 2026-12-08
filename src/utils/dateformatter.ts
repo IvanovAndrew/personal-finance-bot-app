@@ -55,3 +55,15 @@ export const formatPaymentDateRange = (start: Date, end: Date): string => {
     }
     return `${start.getDate()} ${MONTH.format(start)} – ${end.getDate()} ${MONTH.format(end)}`;
 };
+
+/** "December 6, Sunday"; the year is added only for a day outside the current year. */
+export const formatDayWithWeekday = (date: Date, locale = 'en-US'): string => {
+    const monthDay = date.toLocaleDateString(locale, { month: 'long', day: 'numeric' });
+    const weekday = date.toLocaleDateString(locale, { weekday: 'long' });
+    const year = date.getFullYear() === new Date().getFullYear() ? '' : ` ${date.getFullYear()}`;
+    return `${monthDay}${year}, ${weekday}`;
+};
+
+/** "Dec 31" */
+export const formatDayMonth = (date: Date, locale = 'en-US'): string =>
+    date.toLocaleDateString(locale, { month: 'short', day: 'numeric' });

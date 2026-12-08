@@ -33,7 +33,7 @@ describe("TransactionsGrid", () => {
     it("shows one loader while the first chunk loads, without a Download button", () => {
         renderGrid(timeline({ isLoading: true }));
         expect(screen.getAllByText(/Loading expenses/)).toHaveLength(1);
-        expect(screen.queryByText("Download")).toBeNull();
+        expect(screen.queryByRole("button", { name: "Download" })).toBeNull();
     });
 
     it("shows the empty state when there is nothing", () => {
@@ -53,7 +53,7 @@ describe("TransactionsGrid", () => {
         renderGrid(t);
         expect(screen.getByText("Shop A")).toBeTruthy();
         expect(screen.getByText("Shop B")).toBeTruthy();
-        expect(screen.getAllByText("Download")).toHaveLength(1);
+        expect(screen.getAllByRole("button", { name: "Download" })).toHaveLength(1);
 
         const live = observers.filter((o) => o.live);
         expect(live).toHaveLength(1);

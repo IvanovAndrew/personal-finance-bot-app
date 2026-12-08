@@ -22,6 +22,10 @@ export const theme = {
     success: '#20B2AA',
 
     surface: "#1A1A1C",
+    hairline: "rgba(255, 255, 255, 0.06)", // 1px outline of cards and chips
+    warning: "#F5B942",
+    dangerLight: "rgba(255, 69, 58, 0.14)",
+    warningLight: "rgba(245, 185, 66, 0.14)",
     surfacePressed: "#232326",
     onPrimary: "#0B0B0C", // dark text on the turquoise fill
     radiusCard: 20,

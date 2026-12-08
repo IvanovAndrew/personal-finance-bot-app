@@ -1,4 +1,4 @@
-import { type CSSProperties, type FC, useMemo, useState } from "react";
+import { type CSSProperties, type FC, type ReactNode, useMemo, useState } from "react";
 import {
     Calendar,
     ChevronRight,
@@ -12,10 +12,12 @@ import { theme } from "../../../App.styles.ts";
 import { terms } from "../../../constants/strings.ts";
 import type { SummaryResponse } from "../../../services/api.ts";
 import type { Category, Currency } from "../../../types/finance.ts";
+import { parseDateKey } from "../../../utils/dates.ts";
 import { Amount } from "../../Amount.tsx";
 import { Avatar } from "../../Avatar.tsx";
 import { BottomSheet } from "../../../shared/ui/BottomSheet.tsx";
 import { Card, Divider } from "../../../shared/ui/Card.tsx";
+import { formatDayMonth } from "../../../utils/dateformatter.ts";
 import { ListRow } from "../../ListRow.tsx";
 import { LoadingData } from "../../../shared/ui/LoadingData.tsx";
 import { NoAvailableData } from "../../../shared/ui/NoAvailableData.tsx";
@@ -23,22 +25,14 @@ import { ShopAvatar } from "../../ShopAvatar.tsx";
 import { StatTile } from "../../StatTile.tsx";
 import { buildFutureExpenseRows } from "./summaryAnalytics.ts";
 
-export interface DailySpend {
-    /** Any unique key for React, e.g. a YYYY-MM-DD date string */
-    key: string;
-    amount: number;
-}
-
 interface SummaryAnalyticsGridProps {
     currency: Currency;
     summary: SummaryResponse | null;
     categories: Category[];
     isLoading: boolean;
-    /** Spending per day for the last ~14 days, oldest first. The last item is today. */
-    dailySpending?: DailySpend[];
 }
 
-type ActiveSheet = "upcoming" | "balance" | null;
+type ActiveSheet = "upcoming" | "balance" | "safe" | null;
 
 const TRACK_COLOR = "rgba(255, 255, 255, 0.08)";
 
@@ -185,7 +179,9 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
         futureExpensesTotal,
         realFreeMoney,
         dailyBudgetLimit,
+        todayOutcome,
         daysUntilPayday,
+        payday,
     } = summary;
 
     // Spent percentage relative to available spending pool (spent + remaining free money)
@@ -199,6 +195,12 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
     const isOverBudget = realFreeMoney < 0;
     const hasFutureExpenses = rows.length > 0;
     const statusColor = isOverBudget ? theme.colors.danger : theme.colors.success;
+    const balanceColor = totalBalance >= 0 ? theme.colors.success : theme.colors.danger;
+
+    const remainingToday = dailyBudgetLimit - todayOutcome;
+    const isOverToday = remainingToday < 0;
+    const paydayLabel = formatDayMonth(parseDateKey(payday));
+    const daysLabel = `${daysUntilPayday} ${daysUntilPayday === 1 ? "day" : "days"}`;
 
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -212,7 +214,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                     }}
                 >
                     <span style={{ fontSize: 16, fontWeight: 600, color: theme.colors.textPrimary }}>
-                        Financial overview
+                        {terms.financialOverview}
                     </span>
                     <button
                         type="button"
@@ -234,14 +236,16 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                 >
                     <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
                         <span style={{ ...secondaryText, fontSize: 13 }}>
-                            Expected balance at end of period
+                            {terms.netBalance}
                         </span>
                         <Amount
                             value={totalBalance}
                             currency={currency}
                             fontSize={32}
                             fontWeight={700}
-                            color={statusColor}
+                            color={balanceColor}
+                            symbolColor={balanceColor}
+                            symbolScale={0.75}
                         />
                         <div
                             style={{
@@ -260,7 +264,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                                 color={statusColor}
                                 signed
                             />
-                            <span style={secondaryText}>after all planned expenses</span>
+                            <span style={secondaryText}>{terms.afterUpcoming}</span>
                         </div>
                     </div>
 
@@ -272,7 +276,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 {/* Top-left: Safe to spend */}
                 <Card
-                    onClick={() => setActiveSheet("balance")}
+                    onClick={() => setActiveSheet("safe")}
                     style={{
                         ...cardBase,
                         padding: 16,
@@ -309,7 +313,6 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                             color={theme.colors.textSecondary}
                         />
                         <span>/ day</span>
-                        <Info size={14} color={theme.colors.textSecondary} style={{ marginLeft: 2 }} />
                     </div>
                 </Card>
 
@@ -325,7 +328,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                 >
                     <Calendar size={20} color={theme.colors.danger} />
                     <span style={{ ...secondaryText, fontSize: 14, marginTop: 2 }}>
-                        Future expenses
+                        {terms.futureExpenses}
                     </span>
                     <Amount
                         value={futureExpensesTotal}
@@ -334,18 +337,12 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                         fontWeight={700}
                         color={theme.colors.danger}
                     />
-                    <div
-                        style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 4,
-                            fontSize: 13,
-                            color: theme.colors.textSecondary,
-                        }}
-                    >
-                        <span>→ See details</span>
-                        <ChevronRight size={14} />
-                    </div>
+                    {hasFutureExpenses && (
+                        <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 13, color: theme.colors.textSecondary }}>
+                            <span>See details</span>
+                            <ChevronRight size={14} />
+                        </div>
+                    )}
                 </Card>
 
                 {/* Bottom-left: Days left */}
@@ -360,11 +357,11 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                 >
                     <Calendar size={22} color={theme.colors.success} style={{ flexShrink: 0 }} />
                     <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                        <span style={{ fontSize: 15, fontWeight: 600, color: theme.colors.textPrimary }}>
-                            {daysUntilPayday} days
+                        <span style={{ fontSize: 16, fontWeight: 700, color: theme.colors.textPrimary }}>
+                            {daysLabel}
                         </span>
-                        <span style={{ fontSize: 14, color: theme.colors.textSecondary }}>
-                            left
+                        <span style={{ fontSize: 13, color: theme.colors.textSecondary }}>
+                            left · till {paydayLabel}
                         </span>
                     </div>
                 </Card>
@@ -391,6 +388,18 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                             fontWeight={700}
                             color={theme.colors.textPrimary}
                         />
+                        <span style={{ fontSize: 12, color: isOverToday ? theme.colors.danger : theme.colors.textSecondary }}>
+                            {isOverToday ? terms.overToday : terms.leftToday}:{" "}
+                            <Amount
+                                value={Math.abs(remainingToday)}
+                                currency={currency}
+                                fontSize={12}
+                                fontWeight={600}
+                                color={isOverToday ? theme.colors.danger : theme.colors.success}
+                                symbolColor={isOverToday ? theme.colors.danger : theme.colors.success}
+                                hideSymbol
+                            />
+                        </span>
                     </div>
                 </Card>
             </div>
@@ -405,7 +414,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                     }}
                 >
                     <span style={{ fontSize: 16, fontWeight: 600, color: theme.colors.textPrimary }}>
-                        Budget progress
+                        {terms.budgetProgress}
                     </span>
                     <span style={{ fontSize: 16, fontWeight: 700, color: theme.colors.textPrimary }}>
                         {Math.round(spentPercent)}%
@@ -424,7 +433,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                     }}
                 >
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                        <span style={secondaryText}>Spent:</span>
+                        <span style={secondaryText}>{terms.spent}:</span>
                         <Amount
                             value={totalOutcome}
                             currency={currency}
@@ -435,7 +444,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                     </div>
 
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                        <span style={secondaryText}>Remaining:</span>
+                        <span style={secondaryText}>{terms.remaining}:</span>
                         <Amount
                             value={realFreeMoney}
                             currency={currency}
@@ -449,7 +458,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
 
             {/* 4. Status callout card */}
             <Card
-                onClick={() => setActiveSheet("balance")}
+                onClick={() => setActiveSheet("safe")}
                 style={{
                     ...cardBase,
                     padding: 16,
@@ -464,9 +473,7 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                         width: 40,
                         height: 40,
                         borderRadius: "50%",
-                        background: isOverBudget
-                            ? "rgba(255, 90, 82, 0.14)"
-                            : "rgba(250, 204, 21, 0.14)",
+                        background: isOverBudget ? theme.colors.dangerLight : theme.colors.warningLight,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -475,13 +482,27 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                 >
                     <Lightbulb
                         size={20}
-                        color={isOverBudget ? theme.colors.danger : "#FACC15"}
+                        color={isOverBudget ? theme.colors.danger : theme.colors.warning}
                     />
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1, minWidth: 0 }}>
                     <span style={{ fontSize: 15, fontWeight: 600, color: theme.colors.textPrimary }}>
                         {isOverBudget ? "Over planned budget" : "You're on track!"}
+                    </span>
+                    <span style={{ fontSize: 13, color: theme.colors.textSecondary }}>
+                        {isOverBudget ? (
+                            <>
+                                Upcoming payments exceed your balance by{" "}
+                                <Amount value={-realFreeMoney} currency={currency} fontSize={13} fontWeight={600} color={theme.colors.danger} />
+                            </>
+                        ) : (
+                            <>
+                                You can spend about{" "}
+                                <Amount value={dailyBudgetLimit} currency={currency} fontSize={13} fontWeight={600} color={theme.colors.textPrimary} /> a
+                                day until {paydayLabel}
+                            </>
+                        )}
                     </span>
                 </div>
 
@@ -504,6 +525,27 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
                             currency={currency}
                             color={theme.colors.danger}
                         />
+                    </div>
+                </BottomSheet>
+            )}
+
+            {/* Safe to spend = net balance - upcoming payments */}
+            {activeSheet === "safe" && (
+                <BottomSheet title={terms.safeToSpend} onClose={() => setActiveSheet(null)}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "8px 0 16px" }}>
+                        <SheetRow label={terms.netBalance}>
+                            <Amount value={totalBalance} currency={currency} fontSize={16} />
+                        </SheetRow>
+                        <SheetRow
+                            label={terms.upcomingPayments}
+                            onClick={hasFutureExpenses ? () => setActiveSheet("upcoming") : undefined}
+                        >
+                            <Amount value={-futureExpensesTotal} currency={currency} fontSize={16} color={theme.colors.danger} signed />
+                        </SheetRow>
+                        <Divider />
+                        <SheetRow label={terms.safeToSpend} strong>
+                            <Amount value={realFreeMoney} currency={currency} fontSize={18} color={statusColor} />
+                        </SheetRow>
                     </div>
                 </BottomSheet>
             )}
@@ -548,3 +590,37 @@ const iconButtonStyle: CSSProperties = {
     background: "transparent",
     cursor: "pointer",
 };
+
+/** Label on the left, amount on the right; tappable when it opens something. */
+const SheetRow: FC<{ label: string; strong?: boolean; onClick?: () => void; children: ReactNode }> = ({
+    label,
+    strong = false,
+    onClick,
+    children,
+}) => (
+    <button
+        type="button"
+        onClick={onClick}
+        disabled={!onClick}
+        style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            gap: 12,
+            width: "100%",
+            padding: 0,
+            border: "none",
+            background: "transparent",
+            font: "inherit",
+            color: "inherit",
+            textAlign: "left",
+            cursor: onClick ? "pointer" : "default",
+        }}
+    >
+        <span style={{ fontSize: 16, color: strong ? theme.colors.textPrimary : theme.colors.textSecondary, fontWeight: strong ? 600 : 400 }}>
+            {label}
+            {onClick && <ChevronRight size={14} style={{ marginLeft: 4, verticalAlign: "-2px" }} />}
+        </span>
+        {children}
+    </button>
+);

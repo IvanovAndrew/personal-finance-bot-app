@@ -16,6 +16,10 @@ interface AmountProps {
     signed?: boolean;
     format?: FractionDigits;
     hideSymbol?: boolean;
+    /** Colour of the currency symbol. Default: muted. */
+    symbolColor?: string;
+    /** Size of the symbol relative to the number (1 = same size). */
+    symbolScale?: number;
 }
 
 export const Amount: FC<AmountProps> = ({
@@ -27,6 +31,8 @@ export const Amount: FC<AmountProps> = ({
                                             signed = false,
                                             format = 'actual',
                                             hideSymbol = false,
+                                            symbolColor = theme.colors.textSecondary,
+                                            symbolScale = 1,
                                         }) => {
     const prefix = signed ? (value > 0 ? "+" : value < 0 ? "−" : "") : "";
     const shown = signed ? Math.abs(value) : value;
@@ -44,7 +50,7 @@ export const Amount: FC<AmountProps> = ({
             {prefix}
             {formatCurrencyValue(shown, format)}
             {!hideSymbol && (
-                <span style={{ color: theme.colors.textSecondary, fontWeight: 600 }}>
+                <span style={{ color: symbolColor, fontWeight: 600, fontSize: symbolScale === 1 ? undefined : `${symbolScale}em` }}>
                     {NBSP}
                     {currency.symbol}
                 </span>

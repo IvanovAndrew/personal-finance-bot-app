@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { MonthlyAnalyticsItem } from "../../../services/api.ts";
-import { buildMonthView, resolveActiveIndex, shiftMonth } from "./monthAnalytics.ts";
+import { averagePerDay, buildBreakdown, buildMonthView, compareWithPreviousMonth, percentChange, resolveActiveIndex, savingsRate, shiftMonth } from "./monthAnalytics.ts";
 
 const m = (month: string, income: number, outcome: number): MonthlyAnalyticsItem =>
     ({ month, total: 0, totalIncome: income, totalOutcome: outcome, realOutcomeTotal: 0, incomeCategories: [], outcomeCategories: [] }) as MonthlyAnalyticsItem;
@@ -64,5 +64,68 @@ describe("buildMonthView", () => {
     it("no months: zeros, nothing active", () => {
         const v = buildMonthView([], "real", null);
         expect(v).toMatchObject({ points: [], activeIndex: -1, activeMonth: undefined, activeValues: { income: 0, outcome: 0 }, totals: { income: 0, outcome: 0, net: 0 } });
+    });
+});
+
+describe("percentChange", () => {
+    it("rounds the change against the previous value", () => {
+        expect(percentChange(115, 100)).toBe(15);
+        expect(percentChange(92, 100)).toBe(-8);
+    });
+    it("a negative previous value still reads as improvement when it grows", () => {
+        expect(percentChange(-50, -100)).toBe(50);
+    });
+    it("nothing to compare with: null", () => {
+        expect(percentChange(10, 0)).toBeNull();
+        expect(percentChange(10, null)).toBeNull();
+        expect(percentChange(10, undefined)).toBeNull();
+    });
+});
+
+describe("compareWithPreviousMonth", () => {
+    const points = [
+        { monthStr: "2026-10", income: 100, outcome: 80 },
+        { monthStr: "2026-11", income: 200, outcome: 100 },
+        { monthStr: "2026-12", income: 210, outcome: 92 },
+    ];
+    it("compares income, expenses and net with the month before", () => {
+        expect(compareWithPreviousMonth(points, 2)).toEqual({ previousMonth: "2026-11", net: 18, income: 5, outcome: -8 });
+    });
+    it("the first month has no comparison", () => {
+        expect(compareWithPreviousMonth(points, 0)).toEqual({ previousMonth: null, net: null, income: null, outcome: null });
+        expect(compareWithPreviousMonth([], -1).net).toBeNull();
+    });
+});
+
+describe("buildBreakdown", () => {
+    const cat = (category: string, total: number) => ({ category, total, subCategories: [] });
+    const month = { ...m("2026-12", 0, 0), outcomeCategories: [cat("food", 50), cat("home", 30), cat("fun", 10), cat("car", 5), cat("misc", 3), cat("gifts", 2)] } as MonthlyAnalyticsItem;
+
+    it("top categories largest first, the rest merged into other", () => {
+        const b = buildBreakdown(month, "total");
+        expect(b.total).toBe(100);
+        expect(b.top.map((t) => t.category)).toEqual(["food", "home", "fun", "car"]);
+        expect(b.top[0].share).toBeCloseTo(0.5);
+        expect(b.other).toEqual({ total: 5, share: 0.05 });
+    });
+    it("no other when everything fits", () => {
+        expect(buildBreakdown(month, "total", 6).other).toBeNull();
+    });
+    it("an empty month is an empty breakdown", () => {
+        expect(buildBreakdown(m("2026-12", 0, 0), "total")).toEqual({ total: 0, top: [], other: null });
+    });
+});
+
+describe("averagePerDay and savingsRate", () => {
+    it("a finished month is divided by all its days", () => {
+        expect(averagePerDay(3100, "2026-10", new Date(2026, 11, 8))).toBe(100);
+    });
+    it("the current month only by the days that have passed", () => {
+        expect(averagePerDay(800, "2026-12", new Date(2026, 11, 8))).toBe(100);
+    });
+    it("savings rate is whole percent of income, null without income", () => {
+        expect(savingsRate(1000, 850)).toBe(15);
+        expect(savingsRate(1000, 1200)).toBe(-20);
+        expect(savingsRate(0, 10)).toBeNull();
     });
 });

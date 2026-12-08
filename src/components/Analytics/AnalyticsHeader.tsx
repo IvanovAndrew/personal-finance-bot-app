@@ -5,7 +5,7 @@ import { theme } from "../../App.styles";
 import type { Currency } from "../../types/finance";
 import { CurrencyDropdown } from "../../shared/ui/CurrencyDropdown";
 import { CustomDatePicker } from "../../shared/ui/CustomDatePicker";
-import { chipStyle } from "../../shared/ui/ui.ts";
+import { headerChipStyle } from "../../shared/ui/ui.ts";
 
 interface AnalyticsHeaderProps {
     selectedDate: Date;
@@ -33,7 +33,7 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 12,
-                padding: "4px 0 16px 0",
+                padding: "4px 0 14px 0",
                 position: "relative",
             }}
         >
@@ -42,6 +42,8 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
                     selectedDate={selectedDate}
                     onChange={onDateChange}
                     showMonthPicker={showMonthPicker}
+                    chipStyleOverride={headerChipStyle()}
+                    showChevron
                 />
             </div>
 
@@ -49,7 +51,7 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
                 <button
                     type="button"
                     onClick={() => setShowCurrencyPicker(!showCurrencyPicker)}
-                    style={chipStyle()}
+                    style={headerChipStyle()}
                 >
                     <span>
                         {selectedCurrency.name} ({selectedCurrency.symbol})
