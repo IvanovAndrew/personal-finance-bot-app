@@ -12,8 +12,6 @@ import { theme } from "../../../App.styles.ts";
 import { terms } from "../../../constants/strings.ts";
 import type { SummaryResponse } from "../../../services/api.ts";
 import type { Category, Currency } from "../../../types/finance.ts";
-import { parseDateKey } from "../../../utils/dates.ts";
-import { formatDateDMMMMYYYY } from "../../../utils/dateformatter.ts";
 import { Amount } from "../../Amount.tsx";
 import { Avatar } from "../../Avatar.tsx";
 import { BottomSheet } from "../../../shared/ui/BottomSheet.tsx";
@@ -188,7 +186,6 @@ export const SummaryAnalyticsGrid: FC<SummaryAnalyticsGridProps> = ({
         realFreeMoney,
         dailyBudgetLimit,
         daysUntilPayday,
-        payday,
     } = summary;
 
     // Spent percentage relative to available spending pool (spent + remaining free money)
