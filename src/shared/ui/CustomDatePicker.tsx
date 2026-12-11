@@ -4,9 +4,10 @@ import { Calendar, ChevronDown } from "lucide-react";
 import React, { type CSSProperties } from "react";
 import DatePicker from "react-datepicker";
 
-import { datePickerStyles, theme } from "../../App.styles";
+import { datePickerStyles } from "../../app/App.styles.ts";
 import { EARLIEST_DATA_DATE } from "../../constants/data.ts";
-import { chipStyle } from "./ui.ts";
+import { chipStyle } from "./uiStyles.ts";
+import {theme} from "../theme/theme.ts";
 
 interface CustomDatePickerProps {
     selectedDate: Date;

@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from "react";
 
-import { theme } from "../../App.styles.ts";
+
+import {theme} from "../theme/theme.ts";
 
 interface ButtonProps {
     children: ReactNode;

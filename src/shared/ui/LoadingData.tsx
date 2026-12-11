@@ -1,7 +1,7 @@
 import { Loader2 } from "lucide-react";
 
-import { theme } from "../../App.styles.ts";
 import { Card } from "./Card.tsx";
+import {theme} from "../theme/theme.ts";
 
 interface LoadingDataProps {
     text: string;

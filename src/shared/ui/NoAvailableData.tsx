@@ -1,7 +1,7 @@
 import React from "react";
 
-import { theme } from "../../App.styles.ts";
 import { Card } from "./Card.tsx";
+import {theme} from "../theme/theme.ts";
 
 interface NoAvailableDataProps {
     text?: string;

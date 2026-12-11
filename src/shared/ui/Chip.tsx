@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from "react";
 
-import { chipStyle } from "./ui.ts";
+import { chipStyle } from "./uiStyles.ts";
 
 interface ChipProps {
     children: ReactNode;

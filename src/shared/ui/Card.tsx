@@ -1,7 +1,8 @@
 import type React from "react";
 import { Children, type CSSProperties, type FC, Fragment, type HTMLAttributes, type ReactNode } from "react";
 
-import { theme } from "../../App.styles.ts";
+
+import {theme} from "../theme/theme.ts";
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
     children: ReactNode;
