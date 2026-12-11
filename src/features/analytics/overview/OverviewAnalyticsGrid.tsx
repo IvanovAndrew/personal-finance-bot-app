@@ -18,7 +18,6 @@ import {Amount} from "../../../shared/ui/Amount.tsx";
 import {theme} from "../../../shared/theme/theme.ts";
 import {SpentRing} from "./SpentRing.tsx";
 import {PeriodBudgetProgress} from "./PeriodBudgetProgress.tsx";
-import {parseDateKey} from "../daily/dates.ts";
 import {formatDayMonth} from "../../../shared/lib/dateformatter.ts";
 
 interface OverviewAnalyticsGridProps {
