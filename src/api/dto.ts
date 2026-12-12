@@ -79,7 +79,7 @@ export interface SpendingHistoryMonthlyPayload {
     currency: string;
 }
 
-export interface RawCategory {
+export interface CategoryResponse {
     code: string;
     name: string;
     subCategories?: RawSubCategory[]
@@ -141,7 +141,7 @@ export interface MonthlyAnalyticsResponse {
     months: MonthAnalyticsItemResponse[];
 }
 
-export interface SaveCheckDto {
+export interface SaveCheckResponse {
     success: boolean;
     error?: string;
     shopExpenses?: ShopExpensesDto;

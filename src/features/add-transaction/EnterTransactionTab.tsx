@@ -14,9 +14,9 @@ import { chipStyle } from "../../shared/ui/uiStyles.ts";
 import { ReceiptTab } from "./receipt/ReceiptTab.tsx";
 import {STORAGE_KEYS} from "../../constants/storageKeys.ts";
 import type {Category,  SubCategory, TransactionType} from "../../domain/category.ts";
-import {financeApi} from "../../api/api.ts";
 import type {Currency} from "../../domain/money.ts";
 import {theme} from "../../shared/theme/theme.ts";
+import {transactionApi} from "../../api/transactionApi.ts";
 
 interface EnterOutcomeTabProps {
     incomeCategories: Category[];
@@ -116,7 +116,7 @@ export const EnterTransactionTab: React.FC<EnterOutcomeTabProps> = ({
         setStatusMessage('Saving... It can take some time');
 
         try {
-            const { success, error } = await financeApi.saveTransaction({
+            const { success, error } = await transactionApi.saveTransaction({
                 isOutcome: txType === 'expense',
                 date: toDateOnlyString(date),
                 amount: numericAmount,

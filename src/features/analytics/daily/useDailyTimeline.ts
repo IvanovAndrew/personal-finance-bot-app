@@ -14,7 +14,7 @@ import {
     type DateRange,
     mapDailyResponse,
 } from "./dailyTimeline.ts";
-import {financeApi} from "../../../api/api.ts";
+import {transactionApi} from "../../../api/transactionApi.ts";
 
 export interface TimelineError {
     /** "initial": the first chunk failed. "more": an older chunk failed, what is loaded stays on screen. */
@@ -92,7 +92,7 @@ export const useDailyTimeline = ({ enabled, currency, currencies, categories, an
             const cached = chunkCache.current.get(key);
             if (cached) return cached;
 
-            const response = await financeApi.getDailyExpenses({ startDate: chunk.start, endDate: chunk.end, currency }, signal);
+            const response = await transactionApi.getDailyExpenses({ startDate: chunk.start, endDate: chunk.end, currency }, signal);
             const groups = mapDailyResponse(toDailyExpenses(response, categories, currencies));
             chunkCache.current.set(key, groups);
             return groups;

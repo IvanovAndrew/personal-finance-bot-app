@@ -21,11 +21,11 @@ import type {MonthlyAnalytics} from "../../domain/analytics.ts";
 import type { Category } from "../../domain/category.ts";
 import type { Currency } from "../../domain/money.ts";
 import type {Overview} from "../../domain/overview.ts";
-import {financeApi} from "../../api/api.ts";
 import {OverviewAnalyticsGrid} from "./overview/OverviewAnalyticsGrid.tsx";
 import {toOverview} from "../../api/mappers/overview.ts";
 import {toMonthlyAnalytics} from "../../api/mappers/monthlyAnalytics.ts";
 import {theme} from "../../shared/theme/theme.ts";
+import {analyticsApi} from "../../api/analyticsApi.ts";
 
 interface AnalyticsTabProps {
     outcomeCategories: Category[];
@@ -140,7 +140,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ outcomeCategories, i
 
         try {
             if (viewMode === 'summary') {
-                const overviewResponse = await financeApi.getOverview({
+                const overviewResponse = await analyticsApi.getOverview({
                     monthDate: selectedMonth,
                     currency: currencyCode,
                 }, controller.signal);
@@ -151,7 +151,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ outcomeCategories, i
                     setOverview(overview);
                 }
             } else if (viewMode !== 'days') {
-                const response = await financeApi.getMonthlyAnalytics({
+                const response = await analyticsApi.getMonthlyAnalytics({
                     startMonth: selectedMonth,
                     currency: currencyCode,
                 }, controller.signal);

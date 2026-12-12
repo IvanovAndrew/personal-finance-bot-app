@@ -5,7 +5,7 @@ import { fromDateInputValue, toDateInputValue } from "./exportExpenses.ts";
 import {theme} from "../../../shared/theme/theme.ts";
 import {BottomSheet} from "../../../shared/ui/BottomSheet.tsx";
 import {deliverFile} from "./deliverfile.ts";
-import {financeApi} from "../../../api/api.ts";
+import {exportApi} from "../../../api/exportApi.ts";
 import type {ExportFormat} from "../../../api/dto.ts";
 import type {Currency} from "../../../domain/money.ts";
 
@@ -60,7 +60,7 @@ export const ExportSheet: FC<ExportSheetProps> = ({ initialDate, currency, onClo
         setBusy(true);
         setError(null);
         try {
-            const { id, fileName } = await financeApi.createExport({
+            const { id, fileName } = await exportApi.createExport({
                 startDate: fromDateInputValue(from),
                 endDate: fromDateInputValue(to),
                 currency: currency.name,
@@ -70,7 +70,7 @@ export const ExportSheet: FC<ExportSheetProps> = ({ initialDate, currency, onClo
                 setError("No expenses in this period");
                 return;
             }
-            deliverFile(financeApi.getExportUrl(id), fileName);
+            deliverFile(exportApi.getExportUrl(id), fileName);
             onClose();
         } catch (e) {
             console.error(e);

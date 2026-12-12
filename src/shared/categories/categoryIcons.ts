@@ -1,4 +1,4 @@
-﻿import type { RawCategory } from "../../api/dto.ts";
+﻿import type { CategoryResponse } from "../../api/dto.ts";
 import { defaultColor } from "./categoryUtils.ts";
 import type {Category} from "../../domain/category.ts";
 
@@ -48,7 +48,7 @@ export const CATEGORY_ICONS: Record<string, CategoryVisual> = {
     IncomeOthers: { icon: '💵', color: '#66BB6A' },      // Мягкий зеленый
 };
 
-export const enrichCategory = (category: RawCategory): Category => ({
+export const enrichCategory = (category: CategoryResponse): Category => ({
     ...category,
     subCategories: category.subCategories?.map((sub) => ({
         code: sub.code,

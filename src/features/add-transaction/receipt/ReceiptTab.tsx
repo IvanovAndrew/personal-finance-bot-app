@@ -21,11 +21,11 @@ import {
 import { ONE_SECOND } from "../../../constants/time.ts";
 import {QrInputGrid} from "./QRInputGrid.tsx";
 import type {Category} from "../../../domain/category.ts";
-import {financeApi} from "../../../api/api.ts";
 import type {ShopExpensesDto} from "../../../api/dto.ts";
 import type {Currency} from "../../../domain/money.ts";
 import type {ShopExpenses} from "../../../domain/savedTransaction.ts";
 import {toShopExpenses} from "../../../api/mappers/dailyExpenses.ts";
+import {transactionApi} from "../../../api/transactionApi.ts";
 
 type MainTabMode = 'yerevan_city' | 'fns_ru' | 'manual';
 type RuInputSubMode = 'params' | 'qr_url' | 'qr' | 'json';
@@ -125,7 +125,7 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
         if (mainTab === 'yerevan_city') {
             await submit(
                 validateYerevanCity(ycBarcode),
-                () => financeApi.saveYerevanCityCheck(buildYerevanCityPayload(ycDate, ycBarcode)),
+                () => transactionApi.saveYerevanCityCheck(buildYerevanCityPayload(ycDate, ycBarcode)),
                 (shopExpenses) => {
                     setYcBarcode('');
                     setCurrency(currencies.find(c => c.name === 'AMD') || currencies[0]);
@@ -136,7 +136,7 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
             if (ruSubMode === 'qr_url') {
                 await submit(
                     validateFnsUrl(urlInput),
-                    () => financeApi.saveFnsCheckFromUrl(buildFnsUrlPayload(urlInput)),
+                    () => transactionApi.saveFnsCheckFromUrl(buildFnsUrlPayload(urlInput)),
                     (shopExpenses) => {
                         setCurrency(currencies.find(c => c.name === 'RUR') || currencies[0]);
                         setSavedCheck(shopExpenses);
@@ -147,7 +147,7 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
                 const input = { date: ruDate, time: ruTime, sum: ruSum, fiscalNumber: ruFn, fiscalDocument: ruFd, fiscalDocumentSign: ruFp };
                 await submit(
                     validateFnsParams(input),
-                    () => financeApi.saveFnsCheckByRequisites(buildFnsParamsPayload(input)),
+                    () => transactionApi.saveFnsCheckByRequisites(buildFnsParamsPayload(input)),
                     (shopExpenses) => {
                         setCurrency(currencies.find(c => c.name === 'RUR') || currencies[0]);
                         setSavedCheck(shopExpenses);
@@ -166,7 +166,7 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
 
                 await submit(
                     validationError,
-                    () => financeApi.saveFnsCheckFromQr({ imageBytes: imageBytes! }),
+                    () => transactionApi.saveFnsCheckFromQr({ imageBytes: imageBytes! }),
                     (shopExpenses) => {
                         setCurrency(currencies.find(c => c.name === 'RUR') || currencies[0]);
                         setSavedCheck(shopExpenses);

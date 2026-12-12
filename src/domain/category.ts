@@ -1,4 +1,4 @@
-﻿import type { RawCategory, RawSubCategory } from "../api/dto.ts";
+﻿import type { CategoryResponse, RawSubCategory } from "../api/dto.ts";
 
 export type TabType = 'add' | 'receipt' | 'analytics';
 export type TransactionType = 'expense' | 'income';
@@ -8,7 +8,7 @@ export interface SubCategory extends RawSubCategory {
     name: string;
 }
 
-export interface Category extends Omit<RawCategory, 'subcategories' | 'subCategories'> {
+export interface Category extends Omit<CategoryResponse, 'subcategories' | 'subCategories'> {
     code: string;
     name: string;
     subCategories: SubCategory[];

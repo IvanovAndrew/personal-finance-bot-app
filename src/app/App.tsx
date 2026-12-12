@@ -5,10 +5,11 @@ import { AnalyticsTab } from "../features/analytics/AnalyticsTab.tsx";
 import { EnterTransactionTab } from "../features/add-transaction/EnterTransactionTab.tsx";
 import { NavigationBar } from './NavigationBar.tsx';
 import { cacheService } from '../shared/lib/cache.ts';
-import {financeApi} from "../api/api.ts";
 import type {Category, TabType} from "../domain/category.ts";
 import type {Currency} from "../domain/money.ts";
 import {theme} from "../shared/theme/theme.ts";
+import {healthApi} from "../api/healthApi.ts";
+import {dictionaryApi} from "../api/dictionaryApi.ts";
 
 const CACHE_KEYS = {
     CATEGORIES_INCOME: 'app_categories_cache_income',
@@ -27,7 +28,7 @@ export const App: React.FC = () => {
         // AbortController to cancel the request if the component unmounts
         const controller = new AbortController();
 
-        financeApi.health(controller.signal)
+        healthApi.check(controller.signal)
             .then((healthMap) => {
                 // Filter out services that returned 'false'
                 const failedServices = Object.entries(healthMap)
@@ -89,9 +90,9 @@ export const App: React.FC = () => {
         const loadData = async () => {
             try {
                 const [fetchedIncome, fetchedOutcome, fetchedCurrencies] = await Promise.all([
-                    financeApi.getCategories(false),
-                    financeApi.getCategories(true),
-                    financeApi.getCurrencies(),
+                    dictionaryApi.getCategories(false),
+                    dictionaryApi.getCategories(true),
+                    dictionaryApi.getCurrencies(),
                 ]);
                 setIncomeCategories(fetchedIncome);
                 cacheService.set(CACHE_KEYS.CATEGORIES_INCOME, fetchedIncome);
