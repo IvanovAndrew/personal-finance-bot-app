@@ -1,8 +1,8 @@
 ﻿import type {FC} from "react";
 import {NBSP} from "../../constants/strings.ts";
-import type {Money} from "../../domain/money.ts";
-import {formatCurrencyValue, type FractionDigits} from "../lib/numberformatter.ts";
-import {theme} from "../theme/theme.ts";
+import type {Money} from "../../entities/money/money.ts";
+import {formatCurrencyValue, type FractionDigits} from "../../shared/lib/numberFormatter.ts";
+import {theme} from "../../shared/theme/theme.ts";
 
 interface AmountProps {
     value: Money;

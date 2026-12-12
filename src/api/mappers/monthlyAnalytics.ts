@@ -1,8 +1,8 @@
 import type { MonthlyAnalytics, MonthlyCategoryAnalytics } from "../../domain/analytics.ts";
 import type {CategoryAnalyticsResponse, MonthlyAnalyticsResponse} from "../dto.ts";
-import type { Currency } from "../../domain/money.ts";
+import type { Currency } from "../../entities/money/money.ts";
 import { toMoney } from "./money.ts";
-import type {Category} from "../../domain/category.ts";
+import type {Category} from "../../entities/category/category.ts";
 
 const mapCategory = (categoryAnalyticsResponse: CategoryAnalyticsResponse, currencies: Currency[], categories: Category[]): MonthlyCategoryAnalytics => {
     console.info("categoryAnalyticsResponse", categoryAnalyticsResponse);

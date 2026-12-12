@@ -82,11 +82,11 @@ export interface SpendingHistoryMonthlyPayload {
 export interface CategoryResponse {
     code: string;
     name: string;
-    subCategories?: RawSubCategory[]
+    subCategories?: SubCategoryResponse[]
     isPopular: boolean;
 }
 
-export interface RawSubCategory {
+export interface SubCategoryResponse {
     code: string;
     name: string;
 }
@@ -118,14 +118,14 @@ export interface SavedTransactionResponse {
     amount: MoneyResponse;
 }
 
-export interface ShopExpensesDto {
+export interface ShopExpensesResponse {
     shop: string;
     date: string;
     total: MoneyResponse;
     positions: SavedTransactionResponse[];
 }
 
-export type DailyExpensesResponse = Record<string, ShopExpensesDto[]>;
+export type DailyExpensesResponse = Record<string, ShopExpensesResponse[]>;
 
 export interface MonthAnalyticsItemResponse {
     month: string;
@@ -144,7 +144,7 @@ export interface MonthlyAnalyticsResponse {
 export interface SaveCheckResponse {
     success: boolean;
     error?: string;
-    shopExpenses?: ShopExpensesDto;
+    shopExpenses?: ShopExpensesResponse;
 }
 
 export type ExportFormat = "xlsx" | "pdf";

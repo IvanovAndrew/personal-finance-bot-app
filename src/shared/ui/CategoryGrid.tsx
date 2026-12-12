@@ -1,8 +1,8 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useMemo, useState } from "react";
 
-import type {Category, SubCategory} from "../../domain/category.ts";
 import {theme} from "../theme/theme.ts";
+import type {Category, SubCategory} from "../../entities/category/category.ts";
 
 interface CategoryGridProps {
     categories: Category[];

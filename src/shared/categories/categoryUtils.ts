@@ -1,4 +1,4 @@
-﻿import type {Category, SubCategory} from "../../domain/category.ts";
+﻿import type {Category, SubCategory} from "../../entities/category/category.ts";
 
 export interface CategoryMeta {
     code: string;

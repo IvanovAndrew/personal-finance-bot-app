@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type {FutureExpense} from "../../../domain/overview.ts";
 import type {Category} from "../../../domain/category.ts";
-import type {Money} from "../../../domain/money.ts";
+import type {Money} from "../../../entities/money/money.ts";
 import {buildFutureExpenseRows, describeCategory, resolveExpenseAvatar} from "./overviewAnalytics.ts";
 
 const cat = (code: string, name: string, subs: [string, string][] = []): Category =>

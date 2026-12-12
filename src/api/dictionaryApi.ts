@@ -1,8 +1,8 @@
 ﻿import type {CategoryResponse} from "./dto.ts";
 import {apiFetch} from "./api.ts";
 import {enrichCategory} from "../shared/categories/categoryIcons.ts";
-import type {Currency} from "../domain/money.ts";
-import type {Category} from "../domain/category.ts";
+import type {Currency} from "../entities/money/money.ts";
+import type {Category} from "../entities/category/category.ts";
 
 export const dictionaryApi = {
 

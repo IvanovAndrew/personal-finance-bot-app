@@ -1,8 +1,8 @@
 import type {SavedTransactionResponse} from "../dto.ts";
 import {toMoney} from "./money.ts";
 import type {SavedTransaction} from "../../domain/savedTransaction.ts";
-import type {Category} from "../../domain/category.ts";
-import type {Currency} from "../../domain/money.ts";
+import type {Currency} from "../../entities/money/money.ts";
+import type {Category} from "../../entities/category/category.ts";
 
 export function toSavedTransaction(
     dto: SavedTransactionResponse,

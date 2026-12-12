@@ -1,8 +1,8 @@
 ﻿import type {CategoryAnalyticsResponse} from "../dto.ts";
 import type { CategoryAnalytics } from "../../domain/analytics.ts";
 import {toMoney} from "./money.ts";
-import type { Category } from "../../domain/category.ts";
-import type { Currency } from "../../domain/money.ts";
+import type { Currency } from "../../entities/money/money.ts";
+import type {Category} from "../../entities/category/category.ts";
 
 export function toCategoryAnalytics(
     dto: CategoryAnalyticsResponse,

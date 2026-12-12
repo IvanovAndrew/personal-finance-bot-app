@@ -1,10 +1,8 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { EARLIEST_DATA_DATE } from "../../../constants/data.ts";
 import { parseDateKey, toDateKey } from "./dates.ts";
-import type { Currency } from "../../../domain/money.ts";
+import type { Currency } from "../../../entities/money/money.ts";
 import { toDailyExpenses } from "../../../api/mappers/dailyExpenses.ts";
-import type { Category } from "../../../domain/category.ts";
 import {
     appendGroups,
     chunkCacheKey,
@@ -15,6 +13,8 @@ import {
     mapDailyResponse,
 } from "./dailyTimeline.ts";
 import {transactionApi} from "../../../api/transactionApi.ts";
+import type {Category} from "../../../entities/category/category.ts";
+import {EARLIEST_DATA_DATE} from "../../../shared/lib/date/constant.ts";
 
 export interface TimelineError {
     /** "initial": the first chunk failed. "more": an older chunk failed, what is loaded stays on screen. */

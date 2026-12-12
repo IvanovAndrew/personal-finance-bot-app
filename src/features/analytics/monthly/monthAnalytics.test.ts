@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { averagePerDay, buildBreakdown, buildMonthView, compareWithPreviousMonth, percentChange, resolveActiveIndex, savingsRate, shiftMonth } from "./monthAnalytics.ts";
 import type {MonthAnalytics} from "../../../domain/analytics.ts";
-import type {Money} from "../../../domain/money.ts";
+import type {Money} from "../../../entities/money/money.ts";
 
 const currency = { name: "AMD", symbol: "֏", format: "C0", isPopular: true };
 const money = (amount: number): Money => ({ amount, currency });

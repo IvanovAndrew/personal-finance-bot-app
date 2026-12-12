@@ -1,7 +1,7 @@
 ﻿import { addDays, parseDateKey, startOfDay, toDateKey } from "./dates.ts";
 import type { SavedTransaction, ShopExpenses, DailyExpenses } from "../../../domain/savedTransaction.ts";
-import { addMoney, type Money } from "../../../domain/money.ts";
-import type { Currency } from "../../../domain/money.ts";
+import { addMoney, type Money } from "../../../entities/money/money.ts";
+import type { Currency } from "../../../entities/money/money.ts";
 
 // Pure logic of the Daily timeline: no React, no network. Everything here is unit-tested.
 

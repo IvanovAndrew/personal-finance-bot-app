@@ -1,10 +1,10 @@
 import { getCategoryMeta, getSubCategoryName } from "../../../shared/categories/categoryUtils.ts";
-import { getShopMeta } from "../../../shared/shops/shoplogos.ts";
-import {formatPaymentDateRange} from "../../../shared/lib/dateformatter.ts";
-import {parseIsoDate} from "../../../shared/lib/dateparser.ts";
-import type {Category} from "../../../domain/category.ts";
+import {formatPaymentDateRange} from "../../../shared/lib/date/formatter.ts";
+import {parseIsoDate} from "../../../shared/lib/date/parser.ts";
 import type {FutureExpense} from "../../../domain/overview.ts";
-import {type Money, negateMoney} from "../../../domain/money.ts";
+import {type Money, negateMoney} from "../../../entities/money/money.ts";
+import type {Category} from "../../../entities/category/category.ts";
+import {getShopMeta} from "../../../entities/shop/shopLogos.ts";
 
 // Pure logic of the Summary screen. No React, no formatting for display (dates, currency).
 

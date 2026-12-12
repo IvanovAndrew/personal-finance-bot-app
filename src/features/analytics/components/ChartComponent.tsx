@@ -11,7 +11,7 @@ import {
 } from "recharts";
 import { theme } from "../../../shared/theme/theme.ts";
 import { niceScale } from "../../../shared/lib/chartScale.ts";
-import { formatCompact } from "../../../shared/lib/numberformatter.ts";
+import { formatCompact } from "../../../shared/lib/numberFormatter.ts";
 
 export interface ChartDataItem {
     id: string;

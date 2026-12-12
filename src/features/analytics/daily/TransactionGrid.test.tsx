@@ -1,10 +1,10 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { parseDateKey } from "./dates.ts";
-import { TransactionsGrid } from "./TransactionGrid.tsx";
 import type { DailyTimeline } from "./useDailyTimeline.ts";
-import type { Currency } from "../../../domain/money.ts";
+import type { Currency } from "../../../entities/money/money.ts";
+import {TransactionsGrid} from "./TransactionGrid";
+import {parseDateKey} from "./dates";
 
 const currency: Currency = { name: "AMD", symbol: "֏", format: "C0", isPopular: true };
 const group = (dateKey: string, shop: string) => ({

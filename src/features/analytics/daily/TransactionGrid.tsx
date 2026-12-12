@@ -4,19 +4,19 @@ import { type FC, useCallback, useMemo, useState } from "react";
 import { terms } from "../../../constants/strings.ts";
 import { useLoadMoreSentinel } from "./useLoadMoreSentinel.ts";
 import { getCategoryMeta, getSubCategoryName } from "../../../shared/categories/categoryUtils.ts";
-import { formatDayWithWeekday } from "../../../shared/lib/dateformatter.ts";
+import { formatDayWithWeekday } from "../../../shared/lib/date/formatter.ts";
 import { Card } from "../../../shared/ui/Card.tsx";
 import { ErrorMessageCard as ErrorData } from "../../../shared/ui/ErrorMessage.tsx";
-import { ExportSheet } from "../export/ExportSheet.tsx";
 import { LoadingData } from "../../../shared/ui/LoadingData.tsx";
 import { NoAvailableData } from "../../../shared/ui/NoAvailableData.tsx";
 import { DaySection } from "./DaySection.tsx";
 import { filterGroups, summarizeDay } from "./dailyTimeline.ts";
 import type { DailyTimeline } from "./useDailyTimeline.ts";
-import type { Category } from "../../../domain/category.ts";
-import { subtractMoney, type Currency, type Money } from "../../../domain/money.ts";
-import {Amount} from "../../../shared/ui/Amount.tsx";
+import { subtractMoney, type Currency, type Money } from "../../../entities/money/money.ts";
 import {theme} from "../../../shared/theme/theme.ts";
+import {ExportSheet} from "../../export/ExportSheet.tsx";
+import {Amount} from "../../../entities/money/Amount.tsx";
+import type {Category} from "../../../entities/category/category.ts";
 
 interface TransactionsGridProps {
     timeline: DailyTimeline;

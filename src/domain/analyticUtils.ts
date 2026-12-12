@@ -1,6 +1,6 @@
 import { NOT_EVERYDAY_OUTCOME_CATEGORIES, SALARY_CATEGORY_CODE, SAVINGS_CATEGORY_CODE } from "../constants/categories.ts";
 import type {MonthAnalytics} from "../domain/analytics.ts";
-import type {Money} from "../domain/money.ts";
+import type {Money} from "../entities/money/money.ts";
 
 // The single definition of the Total / Real / Everyday modes of the monthly analytics.
 // Used by the monthly screen and by the category breakdown (donut): change a rule here, both follow.

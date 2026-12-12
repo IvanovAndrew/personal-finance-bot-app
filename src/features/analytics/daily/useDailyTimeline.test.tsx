@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parseDateKey, toDateKey } from "./dates.ts";
 import { useDailyTimeline } from "./useDailyTimeline.ts";
 import {financeApi} from "../../../api/api.ts";
-import type { Currency } from "../../../domain/money.ts";
+import type { Currency } from "../../../entities/money/money.ts";
 import type { Category } from "../../../domain/category.ts";
 
 const d = parseDateKey;

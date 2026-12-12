@@ -1,11 +1,11 @@
-import type { Currency } from "../../domain/money.ts";
-import type { Category } from "../../domain/category.ts";
-import type { DailyExpensesResponse, ShopExpensesDto } from "../dto.ts";
+import type { Currency } from "../../entities/money/money.ts";
+import type { DailyExpensesResponse, ShopExpensesResponse } from "../dto.ts";
 import { toMoney } from "./money.ts";
 import {toSavedTransaction} from "./savedTransaction.ts";
 import type {DailyExpenses, ShopExpenses} from "../../domain/savedTransaction.ts";
+import type {Category} from "../../entities/category/category.ts";
 
-export const toShopExpenses = (dto: ShopExpensesDto, categories: Category[], currencies: Currency[]): ShopExpenses => ({
+export const toShopExpenses = (dto: ShopExpensesResponse, categories: Category[], currencies: Currency[]): ShopExpenses => ({
     shop: dto.shop,
     date: dto.date,
     total: toMoney(dto.total, currencies),

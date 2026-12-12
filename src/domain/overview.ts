@@ -1,4 +1,4 @@
-﻿import type {Money} from "./money.ts";
+﻿import type {Money} from "../entities/money/money.ts";
 
 export interface FutureExpense {
     name: string;

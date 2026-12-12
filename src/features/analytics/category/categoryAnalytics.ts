@@ -1,6 +1,6 @@
 ﻿import { getSubCategoryName } from "../../../shared/categories/categoryUtils.ts";
-import type {Category} from "../../../domain/category.ts";
 import type {MonthAnalytics} from "../../../domain/analytics.ts";
+import type {Category} from "../../../entities/category/category.ts";
 
 // Pure logic of the "Categories" screen: what to show for the chosen category and month.
 // No React, no formatting for display. The component only picks colours, labels and layout.

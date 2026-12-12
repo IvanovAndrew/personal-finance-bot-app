@@ -1,6 +1,6 @@
 import React from 'react';
-import {getShopMeta} from "../shops/shoplogos.ts";
-import {theme} from "../theme/theme.ts";
+import {getShopMeta} from "./shopLogos.ts";
+import {theme} from "../../shared/theme/theme.ts";
 
 
 interface ShopAvatarProps {

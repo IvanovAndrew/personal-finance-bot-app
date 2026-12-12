@@ -1,4 +1,4 @@
-﻿import {toDateOnlyString} from "../shared/lib/dateformatter.ts";
+﻿import {toDateOnlyString} from "../shared/lib/date/formatter.ts";
 import {apiFetch} from "./api.ts";
 import type {
     MonthlyAnalyticsResponse,

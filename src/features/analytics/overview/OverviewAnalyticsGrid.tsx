@@ -8,17 +8,17 @@ import {Card, Divider} from "../../../shared/ui/Card.tsx";
 import {ListRow} from "../../../shared/ui/ListRow.tsx";
 import {LoadingData} from "../../../shared/ui/LoadingData.tsx";
 import {NoAvailableData} from "../../../shared/ui/NoAvailableData.tsx";
-import {ShopAvatar} from "../../../shared/ui/ShopAvatar.tsx";
 import {StatTile} from "../components/StatTile.tsx";
 import type {Overview} from "../../../domain/overview.ts";
 import {buildFutureExpenseRows} from "./overviewAnalytics.ts";
-import {type Currency, negateMoney, subtractMoney} from "../../../domain/money.ts";
-import type {Category} from "../../../domain/category.ts";
-import {Amount} from "../../../shared/ui/Amount.tsx";
+import {type Currency, negateMoney, subtractMoney} from "../../../entities/money/money.ts";
 import {theme} from "../../../shared/theme/theme.ts";
 import {SpentRing} from "./SpentRing.tsx";
 import {PeriodBudgetProgress} from "./PeriodBudgetProgress.tsx";
-import {formatDayMonth} from "../../../shared/lib/dateformatter.ts";
+import {formatDayMonth} from "../../../shared/lib/date/formatter.ts";
+import {ShopAvatar} from "../../../entities/shop/ShopAvatar.tsx";
+import {Amount} from "../../../entities/money/Amount.tsx";
+import type {Category} from "../../../entities/category/category.ts";
 
 interface OverviewAnalyticsGridProps {
     currency: Currency;

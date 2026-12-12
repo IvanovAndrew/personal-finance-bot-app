@@ -1,6 +1,6 @@
 ﻿import type { CategoryResponse } from "../../api/dto.ts";
 import { defaultColor } from "./categoryUtils.ts";
-import type {Category} from "../../domain/category.ts";
+import type {Category} from "../../entities/category/category.ts";
 
 
 export interface CategoryVisual {

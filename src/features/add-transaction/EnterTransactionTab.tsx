@@ -2,9 +2,7 @@ import React, { useState } from "react";
 
 import { appStyles } from '../../app/App.styles.ts';
 import { QUICK_CATEGORY_INCOME_CODES, QUICK_CATEGORY_OUTCOME_CODES } from '../../constants/categories';
-import { ONE_SECOND } from "../../constants/time.ts";
-import { toDateOnlyString } from "../../shared/lib/dateformatter.ts";
-import { formatCurrencyValue } from "../../shared/lib/numberformatter.ts";
+import { formatCurrencyValue } from "../../shared/lib/numberFormatter.ts";
 import { Button } from '../../shared/ui/Button.tsx';
 import { CategorySwitcherModal } from '../../shared/ui/CategorySwitcherModal.tsx';
 import { CustomDatePicker } from "../../shared/ui/CustomDatePicker";
@@ -13,10 +11,12 @@ import { StatusModal } from "./components/StatusModal.tsx";
 import { chipStyle } from "../../shared/ui/uiStyles.ts";
 import { ReceiptTab } from "./receipt/ReceiptTab.tsx";
 import {STORAGE_KEYS} from "../../constants/storageKeys.ts";
-import type {Category,  SubCategory, TransactionType} from "../../domain/category.ts";
-import type {Currency} from "../../domain/money.ts";
+import type {Currency} from "../../entities/money/money.ts";
 import {theme} from "../../shared/theme/theme.ts";
 import {transactionApi} from "../../api/transactionApi.ts";
+import type {Category, SubCategory, TransactionType} from "../../entities/category/category.ts";
+import {toDateOnlyString} from "../../shared/lib/date/formatter.ts";
+import {ONE_SECOND} from "../../shared/lib/date/time.ts";
 
 interface EnterOutcomeTabProps {
     incomeCategories: Category[];

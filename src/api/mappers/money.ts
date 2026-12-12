@@ -1,5 +1,5 @@
 ﻿import type {MoneyResponse} from "../dto.ts";
-import type {Currency, Money} from "../../domain/money.ts";
+import type {Currency, Money} from "../../entities/money/money.ts";
 
 export function toMoney(
     dto: MoneyResponse,

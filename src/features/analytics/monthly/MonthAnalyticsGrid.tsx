@@ -2,9 +2,9 @@ import { ArrowDown, ArrowUp, Calendar, ChevronRight, PiggyBank, Star } from "luc
 import { type CSSProperties, type FC, type ReactNode, useCallback, useMemo, useState } from "react";
 
 import { terms } from "../../../constants/strings.ts";
-import { formatDateMMMMYYYY, formatMonth } from "../../../shared/lib/dateformatter.ts";
-import { formatCompact, formatCurrencyValue } from "../../../shared/lib/numberformatter.ts";
-import { parseMonthString } from "../../../shared/lib/dateparser.ts";
+import { formatDateMMMMYYYY, formatMonth } from "../../../shared/lib/date/formatter.ts";
+import { formatCompact, formatCurrencyValue } from "../../../shared/lib/numberFormatter.ts";
+import { parseMonthString } from "../../../shared/lib/date/parser.ts";
 import { type MonthMode } from "../../../domain/analyticUtils.ts";
 import { BottomSheet } from "../../../shared/ui/BottomSheet.tsx";
 import { Card, Divider } from "../../../shared/ui/Card.tsx";
@@ -20,11 +20,11 @@ import {
     compareWithPreviousMonth,
     savingsRate,
 } from "./monthAnalytics.ts";
-import type {Category} from "../../../domain/category.ts";
-import type {Currency, Money} from "../../../domain/money.ts";
+import type {Currency, Money} from "../../../entities/money/money.ts";
 import type {MonthlyAnalytics} from "../../../domain/analytics.ts";
-import {Amount} from "../../../shared/ui/Amount.tsx";
 import {theme} from "../../../shared/theme/theme.ts";
+import {Amount} from "../../../entities/money/Amount.tsx";
+import type {Category} from "../../../entities/category/category.ts";
 
 interface MonthAnalyticsGridProps {
     outcomeCategories?: Category[];

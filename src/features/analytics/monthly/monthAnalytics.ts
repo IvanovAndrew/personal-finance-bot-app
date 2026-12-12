@@ -1,7 +1,7 @@
 import { type Amounts, countedOutcomeCategories, type MonthMode, monthValues, periodTotals, sortMonths } from "../../../domain/analyticUtils.ts";
 import type {MonthAnalytics} from "../../../domain/analytics.ts";
-import {addMoney, type Money} from "../../../domain/money.ts";
-import type {Category} from "../../../domain/category.ts";
+import {addMoney, type Money} from "../../../entities/money/money.ts";
+import type {Category} from "../../../entities/category/category.ts";
 
 // Selectors of the monthly screen. No React, no formatting for display.
 

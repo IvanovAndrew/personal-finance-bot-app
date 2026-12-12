@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { NOT_EVERYDAY_OUTCOME_CATEGORIES, SALARY_CATEGORY_CODE, SAVINGS_CATEGORY_CODE } from "../constants/categories.ts";
 import { countedOutcomeCategories, isOutcomeCounted, type MonthAmounts, monthValues, periodTotals, sortMonths } from "./analyticUtils.ts";
-import type {Money} from "./money.ts";
+import type {Money} from "../entities/money/money.ts";
 
 // Savings is itself one of the "not everyday" categories, so pick another member for the fixtures.
 const NOT_EVERYDAY = Array.from(NOT_EVERYDAY_OUTCOME_CATEGORIES).find((c) => c !== SAVINGS_CATEGORY_CODE)!;

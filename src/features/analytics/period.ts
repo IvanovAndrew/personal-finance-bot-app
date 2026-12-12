@@ -1,5 +1,5 @@
-import { formatMonthYear } from "../../shared/lib/dateformatter.ts";
-import { parseMonthString } from "../../shared/lib/dateparser.ts";
+import { formatMonthYear } from "../../shared/lib/date/formatter.ts";
+import { parseMonthString } from "../../shared/lib/date/parser.ts";
 
 /** Expects month strings ("2026-09") sorted ascending. Returns "Jan 2024 — Sep 2026". */
 export const formatPeriod = (sortedMonths: string[]): string => {

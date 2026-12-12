@@ -6,7 +6,7 @@
     SaveYerevanCityCheckPayload
 } from "./dto.ts";
 import {apiFetch} from "./api.ts";
-import {toDateOnlyString} from "../shared/lib/dateformatter.ts";
+import {toDateOnlyString} from "../shared/lib/date/formatter.ts";
 import {uint8ArrayToBase64} from "../shared/lib/converter.ts";
 
 export const transactionApi = {

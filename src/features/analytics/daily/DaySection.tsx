@@ -1,18 +1,18 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { type FC, useMemo, useState } from "react";
 
-import { formatDayWithWeekday } from "../../../shared/lib/dateformatter.ts";
+import { formatDayWithWeekday } from "../../../shared/lib/date/formatter.ts";
 import { ListGroup } from "../../../shared/ui/Card.tsx";
 import { ListRow } from "../../../shared/ui/ListRow.tsx";
 import { formatTimeLabel } from "./dailyTimeline.ts";
 import { NoAvailableData } from "../../../shared/ui/NoAvailableData.tsx";
-import { ShopAvatar } from "../../../shared/ui/ShopAvatar.tsx";
 import { TransactionRow } from "../components/TransactionRow.tsx";
-import type { Category } from "../../../domain/category.ts";
-import { addMoney, type Currency } from "../../../domain/money.ts";
+import { addMoney, type Currency } from "../../../entities/money/money.ts";
 import type {ShopExpenses} from "../../../domain/savedTransaction.ts";
-import {Amount} from "../../../shared/ui/Amount.tsx";
 import {theme} from "../../../shared/theme/theme.ts";
+import {Amount} from "../../../entities/money/Amount.tsx";
+import type {Category} from "../../../entities/category/category.ts";
+import {ShopAvatar} from "../../../entities/shop/ShopAvatar.tsx";
 
 interface DaySectionProps {
     date: Date;

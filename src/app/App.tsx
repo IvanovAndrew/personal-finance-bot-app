@@ -5,11 +5,11 @@ import { AnalyticsTab } from "../features/analytics/AnalyticsTab.tsx";
 import { EnterTransactionTab } from "../features/add-transaction/EnterTransactionTab.tsx";
 import { NavigationBar } from './NavigationBar.tsx';
 import { cacheService } from '../shared/lib/cache.ts';
-import type {Category, TabType} from "../domain/category.ts";
-import type {Currency} from "../domain/money.ts";
+import type {Currency} from "../entities/money/money.ts";
 import {theme} from "../shared/theme/theme.ts";
 import {healthApi} from "../api/healthApi.ts";
 import {dictionaryApi} from "../api/dictionaryApi.ts";
+import type {Category, TabType} from "../entities/category/category.ts";
 
 const CACHE_KEYS = {
     CATEGORIES_INCOME: 'app_categories_cache_income',

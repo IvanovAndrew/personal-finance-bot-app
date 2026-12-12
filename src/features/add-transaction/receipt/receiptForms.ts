@@ -1,4 +1,4 @@
-import { formatISODateTime } from "../../../shared/lib/dateformatter.ts";
+import { formatISODateTime } from "../../../shared/lib/date/formatter.ts";
 import type {
     SaveFnsCheckByRequisitesPayload,
     SaveFnsCheckFromUrlPayload,

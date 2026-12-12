@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseDateKey, toDateKey } from "./dates.ts";
 import { appendGroups, chunkCacheKey, chunkEndingAt, cursorAfter, type DailyGroup, filterGroups, formatTimeLabel, mapDailyResponse, summarizeDay } from "./dailyTimeline.ts";
-import type { Currency, Money } from "../../../domain/money.ts";
+import type { Currency, Money } from "../../../entities/money/money.ts";
 import type { SavedTransaction, ShopExpenses, DailyExpenses } from "../../../domain/savedTransaction.ts";
 import type { Category } from "../../../domain/category.ts";
 

@@ -1,4 +1,5 @@
-﻿export interface Money {
+﻿
+export interface Money {
     amount: number;
     currency: Currency;
 }

@@ -2,12 +2,12 @@ import React from "react";
 
 import { theme } from "../../../shared/theme/theme.ts";
 import { getCategoryMeta, getSubCategoryName } from "../../../shared/categories/categoryUtils.ts";
-import { getShopMeta } from "../../../shared/shops/shoplogos.ts";
-import { Amount } from "../../../shared/ui/Amount.tsx";
+import { Amount } from "../../../entities/money/Amount.tsx";
 import { Avatar } from "./Avatar.tsx";
-import { ShopAvatar } from "../../../shared/ui/ShopAvatar.tsx";
-import type { Category } from "../../../domain/category.ts";
-import { negateMoney, type Currency, type Money } from "../../../domain/money.ts";
+import { negateMoney, type Currency, type Money } from "../../../entities/money/money.ts";
+import type {Category} from "../../../entities/category/category.ts";
+import {getShopMeta} from "../../../entities/shop/shopLogos.ts";
+import {ShopAvatar} from "../../../entities/shop/ShopAvatar.tsx";
 
 interface TransactionRowProps {
     transaction: {

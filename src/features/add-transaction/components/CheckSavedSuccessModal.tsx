@@ -3,12 +3,12 @@
 import { commonStyles,modalStyles } from '../../../app/App.styles.ts';
 import { theme } from "../../../shared/theme/theme.ts";
 import { getCategoryMeta, getSubCategoryName } from '../../../shared/categories/categoryUtils.ts';
-import { formatCurrencyValue } from '../../../shared/lib/numberformatter.ts';
-import {ShopAvatar} from "../../../shared/ui/ShopAvatar.tsx";
-import {Amount} from "../../../shared/ui/Amount.tsx";
-import type {Category} from "../../../domain/category.ts";
-import type {Currency} from "../../../domain/money.ts";
+import { formatCurrencyValue } from '../../../shared/lib/numberFormatter.ts';
+import type {Currency} from "../../../entities/money/money.ts";
 import type {ShopExpenses} from "../../../domain/savedTransaction.ts";
+import type {Category} from "../../../entities/category/category.ts";
+import {ShopAvatar} from "../../../entities/shop/ShopAvatar.tsx";
+import {Amount} from "../../../entities/money/Amount.tsx";
 
 interface CheckSavedSuccessModalProps {
     isOpen: boolean;

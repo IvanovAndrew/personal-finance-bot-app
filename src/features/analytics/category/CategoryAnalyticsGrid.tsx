@@ -3,9 +3,9 @@ import { type FC, useMemo, useState } from "react";
 import { SUBCATEGORY_PALETTE } from "../../../constants/palette.ts";
 import { terms } from "../../../constants/strings.ts";
 import { getCategoryMeta } from "../../../shared/categories/categoryUtils.ts";
-import { formatDateMMMMYYYY, formatMonth } from "../../../shared/lib/dateformatter.ts";
-import { parseMonthString } from "../../../shared/lib/dateparser.ts";
-import { formatCurrencyValue } from "../../../shared/lib/numberformatter.ts";
+import { formatDateMMMMYYYY, formatMonth } from "../../../shared/lib/date/formatter.ts";
+import { parseMonthString } from "../../../shared/lib/date/parser.ts";
+import { formatCurrencyValue } from "../../../shared/lib/numberFormatter.ts";
 import { formatPeriod } from "../period.ts";
 import { buildCategoryView, toggleMonth } from "./categoryAnalytics.ts";
 import { AnalyticsRow } from "../components/AnalyticsRow.tsx";
@@ -17,9 +17,9 @@ import { LoadingData } from "../../../shared/ui/LoadingData.tsx";
 import { NoAvailableData } from "../../../shared/ui/NoAvailableData.tsx";
 import { ShareBar } from "../components/ShareBar.tsx";
 import type {MonthlyAnalytics} from "../../../domain/analytics.ts";
-import type { Category } from "../../../domain/category.ts";
-import type { Currency, Money } from "../../../domain/money.ts";
+import type { Currency, Money } from "../../../entities/money/money.ts";
 import {theme} from "../../../shared/theme/theme.ts";
+import type {Category} from "../../../entities/category/category.ts";
 
 interface CategoryAnalyticsGridProps {
     categories: Category[];

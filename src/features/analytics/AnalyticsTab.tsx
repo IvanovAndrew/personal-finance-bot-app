@@ -18,14 +18,14 @@ import { terms } from "../../constants/strings.ts";
 import {TransactionsGrid} from "./daily/TransactionGrid.tsx";
 import {useDailyTimeline} from "./daily/useDailyTimeline.ts";
 import type {MonthlyAnalytics} from "../../domain/analytics.ts";
-import type { Category } from "../../domain/category.ts";
-import type { Currency } from "../../domain/money.ts";
+import type { Currency } from "../../entities/money/money.ts";
 import type {Overview} from "../../domain/overview.ts";
 import {OverviewAnalyticsGrid} from "./overview/OverviewAnalyticsGrid.tsx";
 import {toOverview} from "../../api/mappers/overview.ts";
 import {toMonthlyAnalytics} from "../../api/mappers/monthlyAnalytics.ts";
 import {theme} from "../../shared/theme/theme.ts";
 import {analyticsApi} from "../../api/analyticsApi.ts";
+import type {Category} from "../../entities/category/category.ts";
 
 interface AnalyticsTabProps {
     outcomeCategories: Category[];

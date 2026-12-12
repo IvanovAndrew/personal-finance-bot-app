@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Currency } from "../../domain/money.ts";
+import type { Currency } from "../../entities/money/money.ts";
 import type { Category } from "../../domain/category.ts";
 import type { DailyExpensesResponse } from "../dto.ts";
 import {toDailyExpenses} from "./dailyExpenses.ts";

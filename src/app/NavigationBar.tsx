@@ -2,7 +2,7 @@
 import React from 'react';
 
 import { appStyles } from './App.styles.ts';
-import type {TabType} from "../domain/category.ts";
+import type {TabType} from "../entities/category/category.ts";
 
 interface NavigationBarProps {
     activeTab: TabType;

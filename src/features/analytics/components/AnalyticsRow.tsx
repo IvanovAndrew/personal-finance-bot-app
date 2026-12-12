@@ -3,8 +3,8 @@ import type { FC } from "react";
 import { NBSP, terms } from "../../../constants/strings.ts";
 import { Avatar } from "./Avatar.tsx";
 import { ListRow } from "../../../shared/ui/ListRow.tsx";
-import type {Money} from "../../../domain/money.ts";
-import {Amount} from "../../../shared/ui/Amount.tsx";
+import type {Money} from "../../../entities/money/money.ts";
+import {Amount} from "../../../entities/money/Amount.tsx";
 
 const formatShare = (share: number): string => {
     if (share <= 0) return `0${NBSP}%`;

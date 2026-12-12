@@ -1,7 +1,7 @@
 import React from "react";
 
-import type {Currency} from "../../domain/money.ts";
-import {theme} from "../theme/theme.ts";
+import type {Currency} from "./money.ts";
+import {theme} from "../../shared/theme/theme.ts";
 
 interface CurrencyDropdownProps {
     currencies: Currency[];

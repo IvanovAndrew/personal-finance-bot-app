@@ -1,9 +1,9 @@
 import type { FC } from "react";
 
 import { theme } from "../../../shared/theme/theme.ts";
-import { Amount } from "../../../shared/ui/Amount.tsx";
 import { Card } from "../../../shared/ui/Card.tsx";
-import type {Money} from "../../../domain/money.ts";
+import type {Money} from "../../../entities/money/money.ts";
+import {Amount} from "../../../entities/money/Amount.tsx";
 
 interface StatTileProps {
     label: string;

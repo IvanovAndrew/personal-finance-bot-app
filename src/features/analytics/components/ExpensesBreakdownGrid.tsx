@@ -2,14 +2,14 @@ import { type FC, useMemo, useState } from "react";
 
 import { NOT_EVERYDAY_OUTCOME_CATEGORIES, SAVINGS_CATEGORY_CODE } from "../../../constants/categories.ts";
 import { getCategoryMeta } from "../../../shared/categories/categoryUtils.ts";
-import { formatCurrencyValue } from "../../../shared/lib/numberformatter.ts";
+import { formatCurrencyValue } from "../../../shared/lib/numberFormatter.ts";
 import { AnalyticsRow } from "./AnalyticsRow.tsx";
 import { ListGroup } from "../../../shared/ui/Card.tsx";
 import { DonutChart } from "./DonutChart.tsx";
 import type {MonthMode} from "../../../domain/analyticUtils.ts";
 import type {MonthAnalytics} from "../../../domain/analytics.ts";
-import type {Category} from "../../../domain/category.ts";
-import type {Currency, Money} from "../../../domain/money.ts";
+import type {Currency, Money} from "../../../entities/money/money.ts";
+import type {Category} from "../../../entities/category/category.ts";
 
 interface ExpensesBreakdownGridProps {
     activeMonth: MonthAnalytics;

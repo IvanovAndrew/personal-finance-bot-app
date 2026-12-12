@@ -2,7 +2,6 @@ import { ChevronDown, ChevronLeft } from "lucide-react";
 import { type FC, useState } from "react";
 
 import { theme } from "../theme/theme.ts";
-import type {Category} from "../../domain/category.ts";
 import {getCategoryMeta} from "../categories/categoryUtils.ts";
 import {Chip} from "./Chip.tsx";
 import {BottomSheet} from "./BottomSheet.tsx";
@@ -10,6 +9,7 @@ import {CategoryGrid} from "./CategoryGrid.tsx";
 import {ListGroup} from "./Card.tsx";
 import {ListRow} from "./ListRow.tsx";
 import {terms} from "../../constants/strings.ts";
+import type {Category} from "../../entities/category/category.ts";
 
 interface CategorySwitcherModalProps {
     categories: Category[];

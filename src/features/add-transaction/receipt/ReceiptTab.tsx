@@ -18,14 +18,14 @@ import {
     validateFnsUrl,
     validateYerevanCity,
 } from "./receiptForms.ts";
-import { ONE_SECOND } from "../../../constants/time.ts";
 import {QrInputGrid} from "./QRInputGrid.tsx";
-import type {Category} from "../../../domain/category.ts";
-import type {ShopExpensesDto} from "../../../api/dto.ts";
-import type {Currency} from "../../../domain/money.ts";
+import type {ShopExpensesResponse} from "../../../api/dto.ts";
+import type {Currency} from "../../../entities/money/money.ts";
 import type {ShopExpenses} from "../../../domain/savedTransaction.ts";
 import {toShopExpenses} from "../../../api/mappers/dailyExpenses.ts";
 import {transactionApi} from "../../../api/transactionApi.ts";
+import type {Category} from "../../../entities/category/category.ts";
+import {ONE_SECOND} from "../../../shared/lib/date/time.ts";
 
 type MainTabMode = 'yerevan_city' | 'fns_ru' | 'manual';
 type RuInputSubMode = 'params' | 'qr_url' | 'qr' | 'json';
@@ -95,7 +95,7 @@ export const ReceiptTab: React.FC<ReceiptTabProps> = ({ categories, currencies }
     /** Runs one submission: validate -> "loading" -> API call -> "success"/"error". One haptic per outcome (via useStatusModal). */
     const submit = async (
         validationError: string | null,
-        call: () => Promise<{ success: boolean; error?: string; shopExpenses?: ShopExpensesDto }>,
+        call: () => Promise<{ success: boolean; error?: string; shopExpenses?: ShopExpensesResponse }>,
         onSuccess: (shopExpenses: ShopExpenses | undefined) => void
     ) => {
         if (validationError) {

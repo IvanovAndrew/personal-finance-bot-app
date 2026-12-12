@@ -1,6 +1,6 @@
 import { sameCode } from "../category/categoryAnalytics.ts";
-import type {Category, SubCategory} from "../../../domain/category.ts";
 import type {MonthAnalytics} from "../../../domain/analytics.ts";
+import type {Category, SubCategory} from "../../../entities/category/category.ts";
 
 // Pure logic of the "Subcategories" screen. Every function gets what it needs as parameters:
 // no closure over component state, no React, no formatting for display.

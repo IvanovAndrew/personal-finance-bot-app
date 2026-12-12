@@ -1,7 +1,7 @@
 ﻿import type {OverviewResponse, PeriodResponse} from "../dto.ts";
 import type {Overview, Period} from "../../domain/overview.ts";
 import {toMoney} from "./money.ts";
-import type {Currency} from "../../domain/money.ts";
+import type {Currency} from "../../entities/money/money.ts";
 import {parseDateKey} from "../../features/analytics/daily/dates.ts";
 
 function toPeriod(period: PeriodResponse): Period {

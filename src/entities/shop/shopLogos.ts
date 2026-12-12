@@ -91,7 +91,7 @@ import sasfoodcourtLogo from '../../assets/shops/sasfoodcourt.svg';
 import sevenelevenLogo from '../../assets/shops/7eleven.svg';
 import semishagoffLogo from '../../assets/shops/semishagoff.svg';
 import shamrockLogo from '../../assets/shops/shamrokpub.jpg';
-import shtudiyaLogo from '../../assets/shops/штудия.jpg';
+import shtudiyaLogo from '../../assets/shops/shtudio.jpg';
 import sixtysecondsLogo from '../../assets/shops/sixtyseconds.svg';
 import smokingChefLogo from '../../assets/shops/smokingchef.jpg';
 import sorrisoLogo from '../../assets/shops/sorriso.jpg';

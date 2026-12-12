@@ -1,11 +1,11 @@
 import { ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 
-import { CurrencyDropdown } from "../../shared/ui/CurrencyDropdown";
 import { CustomDatePicker } from "../../shared/ui/CustomDatePicker";
 import { headerChipStyle } from "../../shared/ui/uiStyles.ts";
-import type {Currency} from "../../domain/money.ts";
+import type {Currency} from "../../entities/money/money.ts";
 import {theme} from "../../shared/theme/theme.ts";
+import {CurrencyDropdown} from "../../entities/money/CurrencyDropdown.tsx";
 
 interface AnalyticsHeaderProps {
     selectedDate: Date;

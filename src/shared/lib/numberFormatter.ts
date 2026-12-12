@@ -1,4 +1,4 @@
-﻿import type {Money} from "../../domain/money.ts";
+﻿import type {Money} from "../../entities/money/money.ts";
 
 export type FractionDigits = 'round' | 'actual';
 

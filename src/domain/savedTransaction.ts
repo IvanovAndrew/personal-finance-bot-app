@@ -1,5 +1,5 @@
-import type { Money } from "./money.ts";
-import type {Category, SubCategory} from "./category.ts";
+import type { Money } from "../entities/money/money.ts";
+import type {Category, SubCategory} from "../entities/category/category.ts";
 
 export interface ShopExpenses {
     shop: string;

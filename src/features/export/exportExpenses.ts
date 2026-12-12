@@ -1,8 +1,8 @@
-﻿import type { ShopExpensesDto } from "../../../api/dto.ts";
+﻿import type {ShopExpensesResponse} from "../../api/dto.ts";
 
 export interface DayExpenses {
     date: Date;
-    items: ShopExpensesDto[];
+    items: ShopExpensesResponse[];
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
